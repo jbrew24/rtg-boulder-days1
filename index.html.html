@@ -1,0 +1,1563 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#09090b" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>RTG Series 1: The Boulder Days | JB #5 OS</title>
+
+  <!-- Inline Dynamic PWA Web App Manifest -->
+  <link rel="manifest" id="pwa-manifest" />
+
+  <!-- Fonts: Inter & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            cu: {
+              gold: '#CFB87C',
+              goldLight: '#E5D3A1',
+              goldDark: '#9E864A',
+              black: '#0A0A0C',
+              charcoal: '#141418',
+              slate: '#1E1E24',
+              silver: '#A2A4A3'
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* Custom Galaxy Note 20 Ultra OLED Styling & Scrollbars */
+    * {
+      -webkit-tap-highlight-color: transparent;
+      box-sizing: border-box;
+    }
+
+    body {
+      background-color: #050507;
+      color: #F4F4F6;
+      font-family: 'Inter', sans-serif;
+      margin: 0;
+      padding: 0;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow-x: hidden;
+    }
+
+    /* Note 20 Ultra Tall Aspect Ratio Frame on Desktop, Full Bleed on Mobile */
+    .note20-chassis {
+      width: 100%;
+      height: 100vh;
+      max-width: 100vw;
+      background: #09090B;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    @media (min-width: 520px) {
+      .note20-chassis {
+        width: 412px;
+        height: 880px;
+        max-height: 94vh;
+        border-radius: 34px;
+        border: 2px solid #27272A;
+        box-shadow:
+          0 0 0 4px #09090B,
+          0 25px 70px -15px rgba(0, 0, 0, 0.9),
+          0 0 45px rgba(207, 184, 124, 0.14);
+      }
+    }
+
+    /* Subtle Flatirons / Buffs Wallpaper Gradient */
+    .home-wallpaper {
+      background:
+        radial-gradient(circle at 80% 15%, rgba(207, 184, 124, 0.16) 0%, transparent 45%),
+        radial-gradient(circle at 15% 75%, rgba(207, 184, 124, 0.08) 0%, transparent 50%),
+        linear-gradient(180deg, #0D0D11 0%, #070709 100%);
+    }
+
+    /* Hide Scrollbars cleanly while keeping scrollability */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    /* App Open Animation */
+    @keyframes appZoomIn {
+      from {
+        opacity: 0;
+        transform: scale(0.95) translateY(10px);
+      }
+      to {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+      }
+    }
+    .app-view-enter {
+      animation: appZoomIn 0.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    /* Typing indicator dots */
+    @keyframes pulseDot {
+      0%, 80%, 100% { transform: scale(0.6); opacity: 0.4; }
+      40% { transform: scale(1); opacity: 1; }
+    }
+    .dot-1 { animation: pulseDot 1.2s infinite ease-in-out 0s; }
+    .dot-2 { animation: pulseDot 1.2s infinite ease-in-out 0.2s; }
+    .dot-3 { animation: pulseDot 1.2s infinite ease-in-out 0.4s; }
+  </style>
+</head>
+<body>
+
+  <!-- GALAXY NOTE 20 ULTRA DEVICE SHELL -->
+  <div id="device-shell" class="note20-chassis select-none">
+
+    <!-- ONE UI / ANDROID STATUS BAR WITH CENTER PUNCH-HOLE CAMERA -->
+    <header class="relative z-40 flex items-center justify-between px-5 pt-2.5 pb-1.5 text-[11px] font-semibold tracking-tight text-zinc-200 bg-black/60 backdrop-blur-md">
+      <div class="flex items-center gap-2">
+        <span id="status-clock" class="font-mono text-xs font-bold text-white">10:52</span>
+        <span class="px-1.5 py-0.5 rounded bg-cu-gold/20 border border-cu-gold/40 text-cu-gold text-[10px] font-bold tracking-wider">CU #5</span>
+      </div>
+
+      <!-- Note 20 Ultra Infinity-O Center Punch-Hole Camera -->
+      <div class="w-3.5 h-3.5 rounded-full bg-black border border-zinc-800 shadow-inner flex items-center justify-center">
+        <div class="w-1.5 h-1.5 rounded-full bg-indigo-950/80"></div>
+      </div>
+
+      <div class="flex items-center gap-2 text-zinc-300">
+        <span class="text-[10px] font-mono text-cu-gold">5G UW</span>
+        <!-- Signal Bars -->
+        <svg class="w-3.5 h-3.5 text-white" viewBox="0 0 24 24" fill="currentColor">
+          <rect x="2" y="16" width="3" height="6" rx="1"/>
+          <rect x="7" y="12" width="3" height="10" rx="1"/>
+          <rect x="12" y="8" width="3" height="14" rx="1"/>
+          <rect x="17" y="4" width="3" height="18" rx="1"/>
+        </svg>
+        <!-- Battery -->
+        <div class="flex items-center gap-0.5">
+          <span class="font-mono text-[10px]">94%</span>
+          <div class="w-5 h-2.5 rounded-[3px] border border-zinc-400 p-[1px] flex items-center">
+            <div class="h-full bg-cu-gold rounded-[1px]" style="width: 94%"></div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- TOAST NOTIFICATION BANNER (Replaces any alert()) -->
+    <div id="toast-banner" class="hidden absolute top-11 left-3 right-3 z-50 bg-zinc-900/95 border border-cu-gold/50 text-white px-3.5 py-2.5 rounded-2xl shadow-2xl backdrop-blur-xl flex items-center justify-between gap-2 transition-all">
+      <div class="flex items-center gap-2.5">
+        <div class="w-2 h-2 rounded-full bg-cu-gold animate-ping"></div>
+        <span id="toast-text" class="text-xs font-medium text-zinc-100">Season Bible Updated</span>
+      </div>
+      <button onclick="hideToast()" class="text-zinc-400 hover:text-white text-xs px-1.5">✕</button>
+    </div>
+
+    <!-- MAIN DYNAMIC SCREEN CONTENT -->
+    <main id="app-viewport" class="flex-1 overflow-y-auto no-scrollbar relative home-wallpaper">
+      <!-- Rendered dynamically by JS -->
+    </main>
+
+    <!-- ANDROID GESTURE NAVIGATION BAR (S Pen & Swipe Home Pill) -->
+    <footer class="relative z-40 bg-black/90 backdrop-blur-md border-t border-zinc-900 px-6 py-2 flex items-center justify-between">
+      <button onclick="goBack()" title="Back" class="p-2 rounded-xl text-zinc-400 hover:text-cu-gold active:scale-90 transition">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
+        </svg>
+      </button>
+
+      <!-- Home Gesture Pill -->
+      <button onclick="navigateTo('home')" title="Home Screen" class="py-2 px-8 group flex items-center justify-center">
+        <div class="w-28 h-1.5 rounded-full bg-zinc-600 group-hover:bg-cu-gold transition-colors"></div>
+      </button>
+
+      <!-- Quick Season Bible / Persona Guardrail Toggle -->
+      <button onclick="navigateTo('bible')" title="Live Season Bible" class="p-2 rounded-xl text-zinc-400 hover:text-cu-gold active:scale-90 transition flex items-center gap-1">
+        <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+        <span class="text-[10px] font-mono uppercase tracking-wider">Bible</span>
+      </button>
+    </footer>
+
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. PWA MANIFEST & SERVICE WORKER SIMULATION
+    // =========================================================================
+    (function initPWA() {
+      const manifestData = {
+        name: "RTG Series 1: The Boulder Days",
+        short_name: "JB5 Phone",
+        description: "Jason Broussard CU QB #5 Road to Glory Companion Phone OS",
+        start_url: ".",
+        display: "standalone",
+        background_color: "#09090B",
+        theme_color: "#CFB87C",
+        orientation: "portrait",
+        icons: [
+          {
+            src: "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'><rect width='192' height='192' rx='42' fill='%2309090B'/><text x='96' y='125' font-size='88' font-weight='900' font-family='sans-serif' text-anchor='middle' fill='%23CFB87C'>5</text></svg>",
+            sizes: "192x192",
+            type: "image/svg+xml"
+          }
+        ]
+      };
+      const blob = new Blob([JSON.stringify(manifestData)], { type: 'application/json' });
+      const manifestURL = URL.createObjectURL(blob);
+      const manifestLink = document.getElementById('pwa-manifest');
+      if (manifestLink) manifestLink.setAttribute('href', manifestURL);
+    })();
+
+    // =========================================================================
+    // 2. LIVE SEASON BIBLE & STRICT PERSONA STATE (SINGLE SOURCE OF TRUTH)
+    // =========================================================================
+    const DEFAULT_BIBLE = {
+      seriesTitle: "RTG Series 1: The Boulder Days",
+      protagonist: {
+        name: "Jason Broussard",
+        jersey: "#5",
+        position: "QB1 (Sophomore)",
+        school: "University of Colorado Buffaloes",
+        hometown: "Baton Rouge, LA",
+        ovr: 86,
+        heismanRank: "#4 Heisman Watch"
+      },
+      seasonState: {
+        week: "Week 4",
+        opponent: "vs. Baylor Bears (Big 12 Opener)",
+        location: "Folsom Field • Boulder, CO",
+        record: "3-0 (0-0 Big 12)",
+        lastGameResult: "W 38-24 @ Colorado State (Rocky Mountain Showdown)",
+        weather: "58°F • Crisp Flatirons Dusk"
+      },
+      stats: {
+        passYds: 984,
+        passTD: 9,
+        ints: 2,
+        compPct: "69.4%",
+        rushYds: 142,
+        rushTD: 2,
+        qbr: 164.8
+      },
+      storylines: [
+        "3-0 start has national media buzzing ahead of Big 12 opener vs. Baylor",
+        "Shaun Gathers & Jason dominating late-night NCAA/Madden sessions at the apartment",
+        "Jordan Ellis negotiating a flagship Boulder cold-plunge & recovery brand deal",
+        "OC wants Jason to take the easy checkdown against Baylor's drop-8 coverage"
+      ],
+      nilDeals: [
+        {
+          id: "nil-1",
+          brand: "Flatirons Recovery & Cryo",
+          category: "Health & Wellness",
+          value: "$18,500",
+          status: "Pending Signature",
+          deliverable: "2 IG Reels + Folsom tunnel walk gear",
+          notes: "Jordan Ellis vetted contract; waiting on Jason's green light."
+        },
+        {
+          id: "nil-2",
+          brand: "Sink Burgers on The Hill",
+          category: "Local Boulder Food",
+          value: "$4,200 + Unlimited Tab",
+          status: "Active",
+          deliverable: "Monthly post-win appearance with Shaun Gathers",
+          notes: "Shaun's favorite spot; massive student engagement."
+        },
+        {
+          id: "nil-3",
+          brand: "Buffs Gold Standard Collective",
+          category: "Team Collective",
+          value: "$45,000 / yr",
+          status: "Active",
+          deliverable: "Youth QB Camp + Community appearances",
+          notes: "Base tier locked in after Rocky Mountain Showdown win."
+        }
+      ],
+      personas: {
+        shaun: {
+          id: "shaun",
+          name: "Shaun Gathers",
+          role: "6'7\" Childhood Best Friend • CU TE/WR & Roommate",
+          avatarBg: "from-amber-500/30 to-zinc-900",
+          initials: "SG",
+          badge: "DAY ONE • 6'7\"",
+          accentColor: "#F59E0B",
+          strictRules: [
+            "NEVER talks like a corporate agent, PR rep, or business manager.",
+            "Fiercely loyal childhood best friend from back home; keeps Jason grounded and hype.",
+            "Uses natural casual slang ('bro', 'twin', 'lock in', 'bet', 'lowkey', 'The Hill').",
+            "Focuses on locker room energy, routes/chemistry on the field, food on The Hill, gaming, and campus life.",
+            "Calls out Jordan Ellis as 'Suit-and-Tie Jordan' if NIL comes up, reminding Jason not to overthink."
+          ],
+          systemPrompt: "You are Shaun Gathers, Jason Broussard's 6'7\" childhood best friend, CU teammate, and roommate. Speak casually with authentic brotherly loyalty, football chemistry, and Boulder campus references. Strictly forbidden from using corporate/agent jargon."
+        },
+        jordan: {
+          id: "jordan",
+          name: "Jordan Ellis",
+          role: "Senior NIL Agent • Crestline Sports Management",
+          avatarBg: "from-cu-gold/30 to-zinc-900",
+          initials: "JE",
+          badge: "CRESTLINE NIL",
+          accentColor: "#CFB87C",
+          strictRules: [
+            "STRICTLY BUSINESS: Polished, articulate, strategic, and deadline-driven.",
+            "NEVER uses street slang, gaming talk, or overly casual locker-room banter.",
+            "Focuses exclusively on brand equity, NIL deliverables, media training, Heisman narrative, and draft stock.",
+            "Always ties on-field performance (stats, record, Big 12 spotlight) to market leverage.",
+            "Addresses Jason respectfully as 'Jason' or 'JB5' with clear action items."
+          ],
+          systemPrompt: "You are Jordan Ellis, Senior NIL Agent at Crestline Sports representing CU QB #5 Jason Broussard. Maintain strict corporate executive polish, strategic clarity, and focus on endorsements, media optics, and brand ROI. Never break character into casual slang."
+        }
+      },
+      messages: {
+        shaun: [
+          {
+            id: "m-s1",
+            sender: "them",
+            text: "Yo twin, you still in the film room or you heading back to the spot? My 6'7\" self is starving, we gotta hit The Hill before it gets packed.",
+            time: "9:41 AM"
+          },
+          {
+            id: "m-s2",
+            sender: "me",
+            text: "Wrapping up Baylor third-down cutups right now. Give me 15 mins.",
+            time: "9:44 AM"
+          },
+          {
+            id: "m-s3",
+            sender: "them",
+            text: "Bet. Hey look, if Baylor tries running that soft zone on Saturday, just throw it up to the back pylon—ain't nobody 6'7\" on their roster guarding that. We 3-0 for a reason bro.",
+            time: "9:46 AM"
+          }
+        ],
+        jordan: [
+          {
+            id: "m-j1",
+            sender: "them",
+            text: "Good morning, Jason. Following the 3-0 start and your 984 passing yards through three weeks, inbound brand inquiries at Crestline have increased 40%.",
+            time: "8:30 AM"
+          },
+          {
+            id: "m-j2",
+            sender: "them",
+            text: "Flatirons Recovery & Cryo finalized their $18,500 term sheet ahead of the Baylor Big 12 opener. Clean exclusivity window, minimal time commitment. Let me know when you have five minutes to review deliverables.",
+            time: "8:32 AM"
+          }
+        ]
+      },
+      playbookGoals: [
+        { id: "g1", title: "300+ Pass Yds vs. Baylor", reward: "+250 Coach Trust • +$3k Brand Bonus", done: false },
+        { id: "g2", title: "0 Turnovers in Big 12 Opener", reward: "+1 Awareness • Heisman Bump", done: false },
+        { id: "g3", title: "Hit Shaun Gathers on Redzone Fade", reward: "+Chemistry Boost", done: true },
+        { id: "g4", title: "Complete Postgame Media Presser", reward: "Unlocks National Spotlight", done: false }
+      ],
+      socialFeed: [
+        {
+          id: "p1",
+          handle: "@BuffsFootball",
+          name: "Colorado Buffaloes Football",
+          verified: true,
+          time: "24m",
+          body: "QB1 locked in for the Big 12 opener at Folsom. 🦬⚫️🟡 #GoBuffs #JB5",
+          likes: "4.8K",
+          reposts: "612"
+        },
+        {
+          id: "p2",
+          handle: "@Big12Conference",
+          name: "Big 12 Conference",
+          verified: true,
+          time: "1h",
+          body: "Jason Broussard enters Week 4 sitting #4 on the Heisman Watchlist: 984 YDS | 9 TD | 69.4% CMP. Can Baylor slow down Boulder's offense?",
+          likes: "6.2K",
+          reposts: "940"
+        },
+        {
+          id: "p3",
+          handle: "@ShaunGathers88",
+          name: "Shaun Gathers",
+          verified: false,
+          time: "2h",
+          body: "6'7\" mismatch every Saturday. Tell 'em @JB5_CU 🤫🏔️",
+          likes: "1.9K",
+          reposts: "215"
+        },
+        {
+          id: "p4",
+          handle: "@CrestlineNIL",
+          name: "Crestline Sports",
+          verified: true,
+          time: "4h",
+          body: "Proud to guide @JB5_CU as his national brand footprint expands across the Mountain West. Big announcements ahead of Saturday night under the Flatirons.",
+          likes: "1.1K",
+          reposts: "130"
+        }
+      ]
+    };
+
+    // Load or initialize persistent state
+    let state = loadState();
+    let currentScreen = 'home';
+    let activeChatId = 'shaun';
+    let bibleTab = 'world'; // 'world' | 'personas' | 'json'
+    let unreadCounts = { shaun: 1, jordan: 1 };
+    let isTyping = { shaun: false, jordan: false };
+    let geminiApiKey = localStorage.getItem('rtg_jb5_gemini_key') || '';
+
+    function loadState() {
+      try {
+        const saved = localStorage.getItem('rtg_jb5_season_bible_v1');
+        if (saved) {
+          return JSON.parse(saved);
+        }
+      } catch (e) {
+        console.warn("Failed to parse saved bible, loading defaults.", e);
+      }
+      return JSON.parse(JSON.stringify(DEFAULT_BIBLE));
+    }
+
+    function saveState(silent = false) {
+      try {
+        localStorage.setItem('rtg_jb5_season_bible_v1', JSON.stringify(state));
+        if (!silent) showToast("Season Bible synced across all apps");
+      } catch (e) {
+        showToast("Storage warning: could not persist locally");
+      }
+    }
+
+    // =========================================================================
+    // 3. CLOCK & TOAST HELPERS
+    // =========================================================================
+    function updateClock() {
+      const now = new Date();
+      let hrs = now.getHours();
+      const mins = String(now.getMinutes()).padStart(2, '0');
+      hrs = hrs % 12 || 12;
+      const el = document.getElementById('status-clock');
+      if (el) el.textContent = `${hrs}:${mins}`;
+    }
+    setInterval(updateClock, 15000);
+    updateClock();
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const banner = document.getElementById('toast-banner');
+      const textEl = document.getElementById('toast-text');
+      if (!banner || !textEl) return;
+      textEl.textContent = msg;
+      banner.classList.remove('hidden');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => banner.classList.add('hidden'), 2800);
+    }
+
+    function hideToast() {
+      const banner = document.getElementById('toast-banner');
+      if (banner) banner.classList.add('hidden');
+    }
+
+    // =========================================================================
+    // 4. NAVIGATION ENGINE
+    // =========================================================================
+    function navigateTo(screen, param = null) {
+      currentScreen = screen;
+      if (screen === 'chat' && param) {
+        activeChatId = param;
+        unreadCounts[param] = 0;
+      }
+      render();
+    }
+
+    function goBack() {
+      if (currentScreen === 'chat') {
+        navigateTo('messages');
+      } else if (currentScreen !== 'home') {
+        navigateTo('home');
+      }
+    }
+
+    // =========================================================================
+    // 5. STRICT PERSONA RESPONSE ENGINE (CONTEXT-AWARE + OPTIONAL GEMINI API)
+    // =========================================================================
+    async function generatePersonaReply(personaId, userMessage) {
+      const persona = state.personas[personaId];
+      if (!persona) return "...";
+
+      // If user configured a Gemini API key in Settings, call live Gemini with strict Persona System Instruction
+      if (geminiApiKey && geminiApiKey.trim().length > 10) {
+        try {
+          const liveContext = buildBiblePromptContext();
+          const systemInstruction = `
+${persona.systemPrompt}
+
+STRICT PERSONA GUARDRAILS (NEVER VIOLATE):
+${persona.strictRules.map((r, i) => `${i + 1}. ${r}`).join('\n')}
+
+LIVE SEASON BIBLE STATE (REFERENCE NATURALLY WHEN RELEVANT):
+${liveContext}
+
+Keep response concise like a real text message (1-3 short paragraphs max). Never break character.
+          `.trim();
+
+          const recentHistory = (state.messages[personaId] || []).slice(-6).map(m => ({
+            role: m.sender === 'me' ? 'user' : 'model',
+            parts: [{ text: m.text }]
+          }));
+
+          const resp = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(geminiApiKey.trim())}`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              systemInstruction: { parts: [{ text: systemInstruction }] },
+              contents: recentHistory
+            })
+          });
+
+          if (resp.ok) {
+            const data = await resp.json();
+            const replyText = data?.candidates?.[0]?.content?.parts?.[0]?.text;
+            if (replyText) return replyText.trim();
+          }
+        } catch (err) {
+          console.warn("Gemini API fallback to local persona engine:", err);
+        }
+      }
+
+      // Built-in Offline Deterministic & Context-Aware Persona Engine (Strictly Isolated)
+      return runLocalPersonaEngine(personaId, userMessage);
+    }
+
+    function buildBiblePromptContext() {
+      const s = state.seasonState;
+      const st = state.stats;
+      const deals = state.nilDeals.map(d => `${d.brand} (${d.value}, ${d.status})`).join('; ');
+      return `Protagonist: ${state.protagonist.name} (${state.protagonist.jersey}, ${state.protagonist.position}). Record: ${s.record}. Current Week: ${s.week} ${s.opponent}. Stats: ${st.passYds} pass yds, ${st.passTD} TDs, ${st.ints} INTs, ${st.rushYds} rush yds. Storylines: ${state.storylines.join(' | ')}. NIL Deals: ${deals}.`;
+    }
+
+    function runLocalPersonaEngine(personaId, userMessage) {
+      const msg = userMessage.toLowerCase();
+      const s = state.seasonState;
+      const st = state.stats;
+      const pendingDeal = state.nilDeals.find(d => d.status.toLowerCase().includes('pending'));
+      const activeDeal = state.nilDeals.find(d => d.status.toLowerCase().includes('active'));
+      const latestStory = state.storylines[0] || "big week ahead in Boulder";
+
+      // -----------------------------------------------------------------------
+      // PERSONA A: SHAUN GATHERS (6'7" Childhood Best Friend — Casual, Loyal)
+      // -----------------------------------------------------------------------
+      if (personaId === 'shaun') {
+        if (msg.includes('nil') || msg.includes('jordan') || msg.includes('deal') || msg.includes('money') || msg.includes('brand') || msg.includes('contract')) {
+          return `Man let Suit-and-Tie Jordan handle all that paperwork 😂 As long as that Sink Burgers tab stays active for both of us, we golden. Just stay locked in for ${s.opponent}—we ${s.record} and nobody in Boulder trying to see us lose focus.`;
+        }
+        if (msg.includes('game') || msg.includes('baylor') || msg.includes('play') || msg.includes('route') || msg.includes('film') || msg.includes('opponent')) {
+          return `Bro I already peeped their DBs on tape—their tallest corner is like 6'0" on a good day. When we get inside the 20 against ${s.opponent}, you already know where that ball going. Keep stacking on top of that ${st.passYds} yards and ${st.passTD} TDs twin.`;
+        }
+        if (msg.includes('food') || msg.includes('eat') || msg.includes('hungry') || msg.includes('hill') || msg.includes('sink')) {
+          return `Say less!! Meet me downstairs in 5, I'm grabbing my keys. Being 6'7" burns like 5,000 calories just walking across campus in this ${s.weather} weather 💀`;
+        }
+        if (msg.includes('heisman') || msg.includes('stats') || msg.includes('media') || msg.includes('hype')) {
+          return `Look, ${state.protagonist.heismanRank} is crazy fire and everybody back home watching, but you know how we operate: 1-0 every week. Right now ${latestStory.toLowerCase()}, so let's keep our foot on the gas.`;
+        }
+        // Default Shaun casual brotherly response
+        const shaunDefaults = [
+          `Facts bro. Hey, you hopping on the sticks later tonight after recovery or you crashing early before ${s.week}?`,
+          `Twin you already know I got your back on and off the field. We ${s.record} right now and Folsom is gonna be rocking for ${s.opponent}.`,
+          `Lowkey crazy how far we came from throwing routes in the park back home to running Boulder. Stay locked in JB5, Saturday is ours.`
+        ];
+        return shaunDefaults[Math.floor(Math.random() * shaunDefaults.length)];
+      }
+
+      // -----------------------------------------------------------------------
+      // PERSONA B: JORDAN ELLIS (Crestline Sports Agent — Strictly Business)
+      // -----------------------------------------------------------------------
+      if (personaId === 'jordan') {
+        if (msg.includes('sign') || msg.includes('accept') || msg.includes('approve') || msg.includes('deal') || msg.includes('flatirons') || msg.includes('nil')) {
+          const dealInfo = pendingDeal
+            ? `${pendingDeal.brand} (${pendingDeal.value} — ${pendingDeal.deliverable})`
+            : (activeDeal ? `${activeDeal.brand} (${activeDeal.value})` : "our Q3 Mountain West portfolio");
+          return `Understood, Jason. I will instruct Crestline's legal team to countersign ${dealInfo} immediately. Tying your deliverables to your ${s.record} momentum maximizes conversion metrics ahead of ${s.week}.`;
+        }
+        if (msg.includes('shaun') || msg.includes('food') || msg.includes('gaming') || msg.includes('hill')) {
+          return `I appreciate the camaraderie you and Shaun have built—sponsors actually love the authentic teammate dynamic, as we saw with Sink Burgers. However, let's ensure all public appearances this week stay aligned with our pre-game media schedule.`;
+        }
+        if (msg.includes('stats') || msg.includes('heisman') || msg.includes('game') || msg.includes('baylor') || msg.includes('media')) {
+          return `From a market valuation standpoint, ${st.passYds} passing yards and ${st.passTD} touchdowns through ${s.record} puts you squarely in the national spotlight (${state.protagonist.heismanRank}). A clean, turnover-free showcase ${s.opponent} will allow me to push our asking rate up 25% next week.`;
+        }
+        // Default Jordan executive response
+        const jordanDefaults = [
+          `Noted, Jason. With "${latestStory}" driving national headlines, Crestline is positioning you for tier-one national endorsements rather than one-off local spots. Focus on ${s.opponent}; I will handle the executive calls.`,
+          `That aligns with our Q3 roadmap. Remember, every prime-time snap in ${s.week} directly impacts your brand equity and long-term draft stock. Let me know if you need talking points before your postgame presser.`,
+          `I've updated your Crestline brand deck with your latest metrics (${st.passYds} YDS, ${st.qbr} QBR). Keep executing on Saturdays and leave the commercial negotiations to my desk.`
+        ];
+        return jordanDefaults[Math.floor(Math.random() * jordanDefaults.length)];
+      }
+
+      // -----------------------------------------------------------------------
+      // CUSTOM ADDED CHARACTERS (Uses their custom role & first rule)
+      // -----------------------------------------------------------------------
+      const customRule = persona.strictRules[0] || persona.role;
+      return `[${persona.name} • ${persona.role}]: Regarding "${userMessage}" — keeping ${s.week} (${s.record}) and your ${st.passYds} passing yards in mind: ${customRule}`;
+    }
+
+    // =========================================================================
+    // 6. INTERACTIVE ACTIONS (SEND MESSAGE, EDIT BIBLE, ADD PERSONA, SIGN NIL)
+    // =========================================================================
+    async function handleSendMessage(e) {
+      e.preventDefault();
+      const input = document.getElementById('chat-input');
+      if (!input) return;
+      const text = input.value.trim();
+      if (!text) return;
+
+      const personaId = activeChatId;
+      const nowTime = document.getElementById('status-clock')?.textContent || 'Now';
+
+      if (!state.messages[personaId]) state.messages[personaId] = [];
+      state.messages[personaId].push({
+        id: 'm-' + Date.now(),
+        sender: 'me',
+        text,
+        time: nowTime
+      });
+
+      input.value = '';
+      isTyping[personaId] = true;
+      saveState(true);
+      render();
+      scrollChatToBottom();
+
+      // Simulate realistic response delay
+      const delay = geminiApiKey ? 400 : 850;
+      setTimeout(async () => {
+        const replyText = await generatePersonaReply(personaId, text);
+        isTyping[personaId] = false;
+        state.messages[personaId].push({
+          id: 'm-' + (Date.now() + 1),
+          sender: 'them',
+          text: replyText,
+          time: document.getElementById('status-clock')?.textContent || 'Now'
+        });
+        saveState(true);
+        if (currentScreen !== 'chat' || activeChatId !== personaId) {
+          unreadCounts[personaId] = (unreadCounts[personaId] || 0) + 1;
+          showToast(`New message from ${state.personas[personaId].name}`);
+        }
+        render();
+        scrollChatToBottom();
+      }, delay);
+    }
+
+    function sendQuickReply(text) {
+      const input = document.getElementById('chat-input');
+      if (input) {
+        input.value = text;
+        handleSendMessage({ preventDefault: () => {} });
+      }
+    }
+
+    function scrollChatToBottom() {
+      setTimeout(() => {
+        const container = document.getElementById('chat-messages-scroll');
+        if (container) container.scrollTop = container.scrollHeight;
+      }, 40);
+    }
+
+    function signNilDeal(dealId) {
+      const deal = state.nilDeals.find(d => d.id === dealId);
+      if (!deal) return;
+      deal.status = 'Active';
+      // Jordan Ellis automatically logs an executive confirmation message
+      state.messages.jordan.push({
+        id: 'm-nil-' + Date.now(),
+        sender: 'them',
+        text: `Confirmed: ${deal.brand} (${deal.value}) is officially executed. Deliverables (${deal.deliverable}) have been added to your weekly schedule.`,
+        time: document.getElementById('status-clock')?.textContent || 'Now'
+      });
+      unreadCounts.jordan = (unreadCounts.jordan || 0) + 1;
+      saveState(true);
+      showToast(`Signed ${deal.brand} (${deal.value})!`);
+      render();
+    }
+
+    function toggleGoal(goalId) {
+      const goal = state.playbookGoals.find(g => g.id === goalId);
+      if (goal) {
+        goal.done = !goal.done;
+        saveState(true);
+        render();
+      }
+    }
+
+    function updateSeasonField(section, key, value) {
+      if (section === 'seasonState') state.seasonState[key] = value;
+      if (section === 'stats') state.stats[key] = isNaN(Number(value)) || key === 'compPct' ? value : Number(value);
+      if (section === 'protagonist') state.protagonist[key] = value;
+      saveState(true);
+    }
+
+    function addStorylineBeat() {
+      const input = document.getElementById('new-storyline-input');
+      if (!input || !input.value.trim()) return;
+      state.storylines.unshift(input.value.trim());
+      input.value = '';
+      saveState();
+      render();
+    }
+
+    function removeStorylineBeat(idx) {
+      state.storylines.splice(idx, 1);
+      saveState();
+      render();
+    }
+
+    function updatePersonaRule(personaId, ruleIdx, newVal) {
+      if (state.personas[personaId]) {
+        state.personas[personaId].strictRules[ruleIdx] = newVal;
+        saveState(true);
+      }
+    }
+
+    function addCustomPersona(e) {
+      e.preventDefault();
+      const name = document.getElementById('new-char-name')?.value.trim();
+      const role = document.getElementById('new-char-role')?.value.trim();
+      const rule = document.getElementById('new-char-rule')?.value.trim();
+      if (!name || !role) return;
+
+      const id = name.toLowerCase().replace(/[^a-z0-9]/g, '') + '_' + Date.now().toString().slice(-3);
+      const initials = name.split(' ').map(w => w[0]).join('').toUpperCase().slice(0, 2);
+
+      state.personas[id] = {
+        id,
+        name,
+        role,
+        avatarBg: "from-emerald-500/30 to-zinc-900",
+        initials,
+        badge: "CUSTOM CAST",
+        accentColor: "#10B981",
+        strictRules: [
+          rule || `Stay strictly in character as ${role} for Jason Broussard (#5).`,
+          "Reference current CU Buffaloes season record and weekly storyline naturally."
+        ],
+        systemPrompt: `You are ${name} (${role}) in Jason Broussard's Road to Glory series at Colorado.`
+      };
+      state.messages[id] = [
+        {
+          id: 'm-init-' + Date.now(),
+          sender: 'them',
+          text: `Hey Jason — checking in ahead of ${state.seasonState.week} (${state.seasonState.opponent}). Let me know where your head's at.`,
+          time: document.getElementById('status-clock')?.textContent || 'Now'
+        }
+      ];
+      unreadCounts[id] = 1;
+      saveState();
+      showToast(`Added ${name} to Contacts & Bible`);
+      render();
+    }
+
+    function saveGeminiKey() {
+      const inp = document.getElementById('gemini-key-input');
+      if (!inp) return;
+      geminiApiKey = inp.value.trim();
+      localStorage.setItem('rtg_jb5_gemini_key', geminiApiKey);
+      showToast(geminiApiKey ? "Live Gemini AI Persona Mode Enabled" : "Switched to Built-In Persona Engine");
+      render();
+    }
+
+    function exportBibleJSON() {
+      const jsonStr = JSON.stringify(state, null, 2);
+      const textarea = document.getElementById('bible-json-area');
+      if (textarea) {
+        textarea.value = jsonStr;
+        textarea.select();
+        document.execCommand('copy');
+        showToast("Season Bible JSON copied to clipboard!");
+      }
+    }
+
+    function importBibleJSON() {
+      const textarea = document.getElementById('bible-json-area');
+      if (!textarea) return;
+      try {
+        const parsed = JSON.parse(textarea.value);
+        if (!parsed.seasonState || !parsed.personas) {
+          throw new Error("Invalid Season Bible schema");
+        }
+        state = parsed;
+        saveState();
+        showToast("Season Bible imported & live!");
+        render();
+      } catch (err) {
+        showToast("Invalid JSON format — check syntax");
+      }
+    }
+
+    function resetBibleToDefault() {
+      state = JSON.parse(JSON.stringify(DEFAULT_BIBLE));
+      unreadCounts = { shaun: 1, jordan: 1 };
+      saveState();
+      showToast("Reset to Week 4 Default Timeline");
+      render();
+    }
+
+    // =========================================================================
+    // 7. UI VIEWS RENDERER
+    // =========================================================================
+    function render() {
+      const viewport = document.getElementById('app-viewport');
+      if (!viewport) return;
+
+      switch (currentScreen) {
+        case 'home':
+          viewport.innerHTML = renderHomeScreen();
+          break;
+        case 'messages':
+          viewport.innerHTML = renderMessagesList();
+          break;
+        case 'chat':
+          viewport.innerHTML = renderChatThread(activeChatId);
+          scrollChatToBottom();
+          break;
+        case 'bible':
+          viewport.innerHTML = renderSeasonBible();
+          break;
+        case 'nil':
+          viewport.innerHTML = renderNilHub();
+          break;
+        case 'social':
+          viewport.innerHTML = renderBoulderBuzz();
+          break;
+        case 'playbook':
+          viewport.innerHTML = renderPlaybook();
+          break;
+        default:
+          viewport.innerHTML = renderHomeScreen();
+      }
+    }
+
+    // -------------------------------------------------------------------------
+    // SCREEN 1: GALAXY NOTE 20 ULTRA ONE UI HOME SCREEN
+    // -------------------------------------------------------------------------
+    function renderHomeScreen() {
+      const totalUnread = Object.values(unreadCounts).reduce((a, b) => a + b, 0);
+      const pendingNilCount = state.nilDeals.filter(d => d.status.toLowerCase().includes('pending')).length;
+
+      return `
+        <div class="p-4 pb-6 flex flex-col justify-between min-h-full app-view-enter">
+          
+          <!-- TOP SERIES HEADER & AT-A-GLANCE WIDGET -->
+          <div class="space-y-3">
+            <div class="flex items-center justify-between px-1">
+              <div>
+                <p class="text-[10px] font-mono uppercase tracking-[0.2em] text-cu-gold">RTG Series 1 • Boulder, CO</p>
+                <h1 class="text-lg font-extrabold tracking-tight text-white">The Boulder Days</h1>
+              </div>
+              <div class="text-right">
+                <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-zinc-900/90 border border-cu-gold/40 text-[11px] font-bold text-cu-gold">
+                  <span class="w-1.5 h-1.5 rounded-full bg-cu-gold"></span>
+                  ${state.seasonState.record}
+                </span>
+              </div>
+            </div>
+
+            <!-- QB1 LIVE TELEMETRY WIDGET (Synced with Season Bible) -->
+            <div onclick="navigateTo('bible')" class="cursor-pointer rounded-3xl bg-gradient-to-br from-zinc-900/95 via-zinc-900/80 to-black border border-cu-gold/30 p-4 shadow-xl active:scale-[0.99] transition">
+              <div class="flex items-start justify-between">
+                <div class="flex items-center gap-3">
+                  <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-cu-gold to-cu-goldDark text-black font-black text-xl flex items-center justify-center shadow-lg">
+                    5
+                  </div>
+                  <div>
+                    <div class="flex items-center gap-2">
+                      <h2 class="font-bold text-white text-sm">${state.protagonist.name}</h2>
+                      <span class="text-[10px] font-mono px-1.5 py-0.5 rounded bg-zinc-800 text-cu-gold">${state.protagonist.ovr} OVR</span>
+                    </div>
+                    <p class="text-xs text-zinc-400">${state.seasonState.week} • ${state.seasonState.opponent}</p>
+                  </div>
+                </div>
+                <span class="text-[10px] font-mono text-emerald-400 bg-emerald-950/60 border border-emerald-500/30 px-2 py-0.5 rounded-full">LIVE BIBLE</span>
+              </div>
+
+              <!-- Quick Stat Strip -->
+              <div class="grid grid-cols-4 gap-2 mt-3.5 pt-3 border-t border-zinc-800/80 text-center">
+                <div>
+                  <p class="text-[10px] text-zinc-400 uppercase">Pass Yds</p>
+                  <p class="font-mono font-bold text-sm text-white">${state.stats.passYds}</p>
+                </div>
+                <div>
+                  <p class="text-[10px] text-zinc-400 uppercase">TD / INT</p>
+                  <p class="font-mono font-bold text-sm text-cu-gold">${state.stats.passTD}/${state.stats.ints}</p>
+                </div>
+                <div>
+                  <p class="text-[10px] text-zinc-400 uppercase">Rush Yds</p>
+                  <p class="font-mono font-bold text-sm text-white">${state.stats.rushYds}</p>
+                </div>
+                <div>
+                  <p class="text-[10px] text-zinc-400 uppercase">Watch</p>
+                  <p class="font-mono font-bold text-xs text-emerald-400 mt-0.5">#4 HSM</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- ACTIVE STORYLINE TICKER WIDGET -->
+            <div onclick="navigateTo('bible')" class="cursor-pointer rounded-2xl bg-zinc-900/75 border border-zinc-800/90 px-3.5 py-2.5 flex items-center gap-3 hover:border-cu-gold/40 transition">
+              <div class="p-2 rounded-xl bg-cu-gold/15 text-cu-gold shrink-0">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"/>
+                </svg>
+              </div>
+              <div class="min-w-0 flex-1">
+                <p class="text-[10px] font-mono uppercase tracking-wider text-cu-gold">Active Narrative Beat</p>
+                <p class="text-xs text-zinc-200 truncate">${state.storylines[0] || 'Big 12 Opener at Folsom Field'}</p>
+              </div>
+              <span class="text-zinc-500 text-xs">›</span>
+            </div>
+
+            <!-- DIRECT PERSONA QUICK-LAUNCH CARDS (STRICTLY SEPARATED) -->
+            <div class="pt-1">
+              <div class="flex items-center justify-between px-1 mb-2">
+                <span class="text-[11px] font-semibold uppercase tracking-wider text-zinc-400">Inner Circle • Isolated Personas</span>
+                <span class="text-[10px] font-mono text-zinc-500">${geminiApiKey ? 'GEMINI LIVE' : 'LOCAL ENGINE'}</span>
+              </div>
+              <div class="grid grid-cols-2 gap-2.5">
+                <!-- Shaun Gathers Card -->
+                <button onclick="navigateTo('chat', 'shaun')" class="relative text-left p-3 rounded-2xl bg-zinc-900/90 border border-zinc-800 hover:border-amber-500/50 active:scale-95 transition">
+                  ${unreadCounts.shaun ? `<span class="absolute top-2.5 right-2.5 w-5 h-5 rounded-full bg-amber-500 text-black font-bold text-[10px] flex items-center justify-center">${unreadCounts.shaun}</span>` : ''}
+                  <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-amber-500/30 to-zinc-800 border border-amber-500/40 flex items-center justify-center font-bold text-xs text-amber-300 mb-2">
+                    SG
+                  </div>
+                  <p class="font-bold text-xs text-white truncate">Shaun Gathers</p>
+                  <p class="text-[10px] text-amber-400/90 font-medium">6'7" Day One • Casual</p>
+                </button>
+
+                <!-- Jordan Ellis Card -->
+                <button onclick="navigateTo('chat', 'jordan')" class="relative text-left p-3 rounded-2xl bg-zinc-900/90 border border-zinc-800 hover:border-cu-gold/60 active:scale-95 transition">
+                  ${unreadCounts.jordan ? `<span class="absolute top-2.5 right-2.5 w-5 h-5 rounded-full bg-cu-gold text-black font-bold text-[10px] flex items-center justify-center">${unreadCounts.jordan}</span>` : ''}
+                  <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-cu-gold/30 to-zinc-800 border border-cu-gold/50 flex items-center justify-center font-bold text-xs text-cu-gold mb-2">
+                    JE
+                  </div>
+                  <p class="font-bold text-xs text-white truncate">Jordan Ellis</p>
+                  <p class="text-[10px] text-cu-gold font-medium">Crestline NIL • Business</p>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- ONE UI APP ICON GRID & DOCK -->
+          <div class="mt-5 space-y-4">
+            <div class="grid grid-cols-4 gap-3 text-center">
+              <!-- App 1: Messages -->
+              <button onclick="navigateTo('messages')" class="group flex flex-col items-center gap-1.5 relative">
+                ${totalUnread > 0 ? `<span class="absolute -top-1 right-2 z-10 px-1.5 min-w-[18px] h-[18px] rounded-full bg-red-500 text-white text-[10px] font-bold flex items-center justify-center shadow">${totalUnread}</span>` : ''}
+                <div class="w-14 h-14 rounded-[20px] bg-gradient-to-br from-emerald-500 to-emerald-700 flex items-center justify-center shadow-lg group-active:scale-90 transition">
+                  <svg class="w-7 h-7 text-white" fill="currentColor" viewBox="0 0 24 24">
+                    <path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2z"/>
+                  </svg>
+                </div>
+                <span class="text-[11px] font-medium text-zinc-200">Messages</span>
+              </button>
+
+              <!-- App 2: Season Bible -->
+              <button onclick="navigateTo('bible')" class="group flex flex-col items-center gap-1.5">
+                <div class="w-14 h-14 rounded-[20px] bg-gradient-to-br from-cu-gold to-cu-goldDark flex items-center justify-center shadow-lg group-active:scale-90 transition">
+                  <svg class="w-7 h-7 text-black" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/>
+                  </svg>
+                </div>
+                <span class="text-[11px] font-medium text-zinc-200">Season Bible</span>
+              </button>
+
+              <!-- App 3: NIL & Brand Hub -->
+              <button onclick="navigateTo('nil')" class="group flex flex-col items-center gap-1.5 relative">
+                ${pendingNilCount > 0 ? `<span class="absolute -top-1 right-2 z-10 px-1.5 min-w-[18px] h-[18px] rounded-full bg-cu-gold text-black text-[10px] font-extrabold flex items-center justify-center shadow">${pendingNilCount}</span>` : ''}
+                <div class="w-14 h-14 rounded-[20px] bg-gradient-to-br from-zinc-700 to-zinc-900 border border-cu-gold/50 flex items-center justify-center shadow-lg group-active:scale-90 transition">
+                  <svg class="w-7 h-7 text-cu-gold" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                  </svg>
+                </div>
+                <span class="text-[11px] font-medium text-zinc-200">NIL Hub</span>
+              </button>
+
+              <!-- App 4: Boulder Buzz -->
+              <button onclick="navigateTo('social')" class="group flex flex-col items-center gap-1.5">
+                <div class="w-14 h-14 rounded-[20px] bg-gradient-to-br from-sky-500 to-blue-700 flex items-center justify-center shadow-lg group-active:scale-90 transition">
+                  <svg class="w-7 h-7 text-white" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M7 8h10M7 12h4m1 8l-4-4H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-3l-4 4z"/>
+                  </svg>
+                </div>
+                <span class="text-[11px] font-medium text-zinc-200">Boulder Buzz</span>
+              </button>
+            </div>
+
+            <!-- BOTTOM FAVORITES DOCK -->
+            <div class="rounded-3xl bg-zinc-900/75 backdrop-blur-xl border border-zinc-800/90 p-2.5 flex items-center justify-around">
+              <button onclick="navigateTo('playbook')" class="flex items-center gap-2.5 px-3.5 py-2 rounded-2xl bg-zinc-800/80 hover:bg-zinc-800 active:scale-95 transition">
+                <span class="text-base">🏈</span>
+                <div class="text-left">
+                  <p class="text-xs font-bold text-white">Playbook & Film</p>
+                  <p class="text-[10px] text-zinc-400">Weekly QB1 Goals</p>
+                </div>
+              </button>
+
+              <button onclick="bibleTab='personas'; navigateTo('bible')" class="flex items-center gap-2.5 px-3.5 py-2 rounded-2xl bg-cu-gold/15 border border-cu-gold/30 hover:bg-cu-gold/25 active:scale-95 transition">
+                <span class="text-base">🛡️</span>
+                <div class="text-left">
+                  <p class="text-xs font-bold text-cu-gold">Persona Rules</p>
+                  <p class="text-[10px] text-zinc-400">${Object.keys(state.personas).length} Active Profiles</p>
+                </div>
+              </button>
+            </div>
+          </div>
+
+        </div>
+      `;
+    }
+
+    // -------------------------------------------------------------------------
+    // SCREEN 2: MESSAGES THREAD LIST
+    // -------------------------------------------------------------------------
+    function renderMessagesList() {
+      const personaKeys = Object.keys(state.personas);
+
+      return `
+        <div class="flex flex-col min-h-full bg-zinc-950 app-view-enter">
+          <div class="p-4 border-b border-zinc-900 flex items-center justify-between sticky top-0 bg-zinc-950/90 backdrop-blur-md z-20">
+            <div>
+              <h1 class="text-lg font-extrabold text-white">Messages</h1>
+              <p class="text-[11px] text-zinc-400">Strict Persona Isolation • Tied to Season Bible</p>
+            </div>
+            <button onclick="bibleTab='personas'; navigateTo('bible')" class="px-3 py-1.5 rounded-xl bg-zinc-900 border border-cu-gold/40 text-cu-gold text-xs font-semibold">
+              + Contact
+            </button>
+          </div>
+
+          <div class="p-3 space-y-2.5">
+            ${personaKeys.map(key => {
+              const p = state.personas[key];
+              const msgs = state.messages[key] || [];
+              const lastMsg = msgs[msgs.length - 1];
+              const unread = unreadCounts[key] || 0;
+              return `
+                <div onclick="navigateTo('chat', '${key}')" class="cursor-pointer p-3.5 rounded-2xl bg-zinc-900/90 border border-zinc-800/90 hover:border-cu-gold/40 active:scale-[0.99] transition flex items-center gap-3.5">
+                  <div class="w-12 h-12 rounded-2xl bg-gradient-to-br ${p.avatarBg} border border-zinc-700 flex items-center justify-center font-extrabold text-sm text-white shrink-0">
+                    ${p.initials}
+                  </div>
+                  <div class="min-w-0 flex-1">
+                    <div class="flex items-center justify-between gap-2">
+                      <div class="flex items-center gap-1.5 min-w-0">
+                        <h2 class="font-bold text-sm text-white truncate">${p.name}</h2>
+                        <span class="px-1.5 py-0.5 rounded text-[9px] font-mono font-bold bg-zinc-800 text-cu-gold shrink-0">${p.badge}</span>
+                      </div>
+                      <span class="text-[10px] font-mono text-zinc-500 shrink-0">${lastMsg ? lastMsg.time : ''}</span>
+                    </div>
+                    <p class="text-[11px] text-zinc-400 truncate mt-0.5">${p.role}</p>
+                    <p class="text-xs ${unread ? 'text-white font-semibold' : 'text-zinc-400'} truncate mt-1">
+                      ${lastMsg ? (lastMsg.sender === 'me' ? 'You: ' : '') + lastMsg.text : 'Start conversation...'}
+                    </p>
+                  </div>
+                  ${unread ? `<span class="w-5 h-5 rounded-full bg-cu-gold text-black font-bold text-[10px] flex items-center justify-center shrink-0">${unread}</span>` : ''}
+                </div>
+              `;
+            }).join('')}
+          </div>
+
+          <!-- Persona Separation Explainer Card -->
+          <div class="mx-3 mt-auto mb-4 p-3.5 rounded-2xl bg-zinc-900/50 border border-zinc-800/80">
+            <p class="text-[11px] font-bold text-cu-gold flex items-center gap-1.5">
+              <span>🔒</span> Persona Firewall Active
+            </p>
+            <p class="text-[11px] text-zinc-400 mt-1 leading-relaxed">
+              <strong class="text-zinc-200">Shaun Gathers</strong> only responds as your 6'7" childhood best friend & teammate. <strong class="text-zinc-200">Jordan Ellis</strong> remains strictly corporate Crestline NIL business. Edit the <button onclick="navigateTo('bible')" class="text-cu-gold underline">Season Bible</button> anytime to alter what they know.
+            </p>
+          </div>
+        </div>
+      `;
+    }
+
+    // -------------------------------------------------------------------------
+    // SCREEN 3: INDIVIDUAL CHARACTER CHAT THREAD
+    // -------------------------------------------------------------------------
+    function renderChatThread(personaId) {
+      const p = state.personas[personaId] || state.personas.shaun;
+      const msgs = state.messages[personaId] || [];
+
+      const quickPrompts = personaId === 'shaun'
+        ? [
+            "Yo, what's the move after practice?",
+            "Baylor DBs can't guard 6'7\" on Saturday",
+            "Jordan got another NIL contract waiting"
+          ]
+        : personaId === 'jordan'
+        ? [
+            "Approve & sign the Flatirons Recovery deal",
+            "How does a win vs. Baylor affect my brand?",
+            "Prep talking points for Saturday's presser"
+          ]
+        : [
+            "What's the word around Boulder this week?",
+            "Let's talk Big 12 opener strategy"
+          ];
+
+      return `
+        <div class="flex flex-col h-full bg-zinc-950 app-view-enter">
+          <!-- Chat Header -->
+          <div class="px-3.5 py-2.5 border-b border-zinc-900 bg-zinc-950/95 backdrop-blur-md flex items-center justify-between sticky top-0 z-20">
+            <div class="flex items-center gap-2.5 min-w-0">
+              <button onclick="navigateTo('messages')" class="p-1.5 rounded-xl text-zinc-400 hover:text-white">
+                ‹
+              </button>
+              <div class="w-9 h-9 rounded-xl bg-gradient-to-br ${p.avatarBg} border border-zinc-700 flex items-center justify-center font-bold text-xs text-white shrink-0">
+                ${p.initials}
+              </div>
+              <div class="min-w-0">
+                <div class="flex items-center gap-1.5">
+                  <h2 class="font-bold text-sm text-white truncate">${p.name}</h2>
+                  <span class="px-1.5 py-0.2 rounded bg-zinc-800 text-cu-gold font-mono text-[9px]">${p.badge}</span>
+                </div>
+                <p class="text-[10px] text-zinc-400 truncate">${p.role}</p>
+              </div>
+            </div>
+            <button onclick="bibleTab='personas'; navigateTo('bible')" title="Inspect Persona Rules" class="px-2 py-1 rounded-lg bg-zinc-900 border border-zinc-800 text-[10px] font-mono text-cu-gold hover:border-cu-gold/50">
+              Rules
+            </button>
+          </div>
+
+          <!-- Context Pill -->
+          <div class="bg-zinc-900/70 border-b border-zinc-900 px-3 py-1.5 text-center">
+            <p class="text-[10px] font-mono text-zinc-400">
+              Synced: <span class="text-cu-gold">${state.seasonState.week}</span> • <span class="text-zinc-200">${state.seasonState.record}</span> • ${state.stats.passYds} YDS / ${state.stats.passTD} TD
+            </p>
+          </div>
+
+          <!-- Messages Feed -->
+          <div id="chat-messages-scroll" class="flex-1 overflow-y-auto no-scrollbar p-3.5 space-y-3">
+            ${msgs.map(m => {
+              const isMe = m.sender === 'me';
+              return `
+                <div class="flex flex-col ${isMe ? 'items-end' : 'items-start'}">
+                  <div class="max-w-[82%] px-3.5 py-2.5 rounded-2xl text-xs leading-relaxed ${
+                    isMe
+                      ? 'bg-cu-gold text-black font-medium rounded-br-sm shadow-md'
+                      : 'bg-zinc-900 text-zinc-100 border border-zinc-800 rounded-bl-sm'
+                  }">
+                    ${escapeHTML(m.text)}
+                  </div>
+                  <span class="text-[9px] font-mono text-zinc-500 mt-1 px-1">${m.time}</span>
+                </div>
+              `;
+            }).join('')}
+
+            ${isTyping[personaId] ? `
+              <div class="flex items-start">
+                <div class="px-4 py-3 rounded-2xl rounded-bl-sm bg-zinc-900 border border-zinc-800 flex items-center gap-1">
+                  <span class="w-1.5 h-1.5 rounded-full bg-cu-gold dot-1"></span>
+                  <span class="w-1.5 h-1.5 rounded-full bg-cu-gold dot-2"></span>
+                  <span class="w-1.5 h-1.5 rounded-full bg-cu-gold dot-3"></span>
+                </div>
+              </div>
+            ` : ''}
+          </div>
+
+          <!-- Quick Prompts Bar -->
+          <div class="px-3 py-1.5 flex gap-1.5 overflow-x-auto no-scrollbar border-t border-zinc-900/80 bg-zinc-950">
+            ${quickPrompts.map(q => `
+              <button onclick="sendQuickReply('${q.replace(/'/g, "\\'")}')" class="shrink-0 px-2.5 py-1 rounded-full bg-zinc-900 border border-zinc-800 hover:border-cu-gold/50 text-[10px] text-zinc-300 transition">
+                ${q}
+              </button>
+            `).join('')}
+          </div>
+
+          <!-- Message Input Box -->
+          <form onsubmit="handleSendMessage(event)" class="p-2.5 bg-zinc-950 border-t border-zinc-900 flex items-center gap-2">
+            <input
+              id="chat-input"
+              type="text"
+              autocomplete="off"
+              placeholder="Text ${p.name} as JB #5..."
+              class="flex-1 bg-zinc-900 border border-zinc-800 focus:border-cu-gold rounded-2xl px-3.5 py-2.5 text-xs text-white placeholder-zinc-500 outline-none"
+            />
+            <button type="submit" class="w-10 h-10 rounded-2xl bg-cu-gold text-black font-bold flex items-center justify-center active:scale-90 transition shrink-0">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M12 5l7 7-7 7"/>
+              </svg>
+            </button>
+          </form>
+        </div>
+      `;
+    }
+
+    // -------------------------------------------------------------------------
+    // SCREEN 4: LIVE SEASON BIBLE (SINGLE SOURCE OF TRUTH EDITOR)
+    // -------------------------------------------------------------------------
+    function renderSeasonBible() {
+      return `
+        <div class="flex flex-col min-h-full bg-zinc-950 app-view-enter">
+          <!-- Header -->
+          <div class="p-4 border-b border-zinc-900 sticky top-0 bg-zinc-950/95 backdrop-blur-md z-20">
+            <div class="flex items-center justify-between">
+              <div>
+                <span class="text-[10px] font-mono uppercase tracking-widest text-cu-gold">Single Source of Truth</span>
+                <h1 class="text-lg font-extrabold text-white">Live Season Bible</h1>
+              </div>
+              <button onclick="saveState()" class="px-3 py-1.5 rounded-xl bg-cu-gold text-black font-bold text-xs active:scale-95 transition">
+                Sync Live
+              </button>
+            </div>
+
+            <!-- Sub-navigation Tabs -->
+            <div class="grid grid-cols-3 gap-1.5 mt-3 p-1 rounded-xl bg-zinc-900">
+              <button onclick="bibleTab='world'; render()" class="py-1.5 rounded-lg text-xs font-semibold transition ${bibleTab === 'world' ? 'bg-zinc-800 text-cu-gold shadow' : 'text-zinc-400'}">
+                World & Stats
+              </button>
+              <button onclick="bibleTab='personas'; render()" class="py-1.5 rounded-lg text-xs font-semibold transition ${bibleTab === 'personas' ? 'bg-zinc-800 text-cu-gold shadow' : 'text-zinc-400'}">
+                Personas
+              </button>
+              <button onclick="bibleTab='json'; render()" class="py-1.5 rounded-lg text-xs font-semibold transition ${bibleTab === 'json' ? 'bg-zinc-800 text-cu-gold shadow' : 'text-zinc-400'}">
+                AI & JSON
+              </button>
+            </div>
+          </div>
+
+          <div class="p-4 space-y-4">
+            ${bibleTab === 'world' ? renderBibleWorldTab() : ''}
+            ${bibleTab === 'personas' ? renderBiblePersonasTab() : ''}
+            ${bibleTab === 'json' ? renderBibleJsonTab() : ''}
+          </div>
+        </div>
+      `;
+    }
+
+    function renderBibleWorldTab() {
+      return `
+        <!-- Season State Card -->
+        <div class="p-3.5 rounded-2xl bg-zinc-900/90 border border-zinc-800 space-y-3">
+          <h2 class="text-xs font-bold uppercase tracking-wider text-cu-gold">Season Timeline & Matchup</h2>
+          <div class="grid grid-cols-2 gap-2.5">
+            <div>
+              <label class="text-[10px] text-zinc-400 block mb-1">Current Week</label>
+              <input type="text" value="${escapeHTML(state.seasonState.week)}" onchange="updateSeasonField('seasonState', 'week', this.value)" class="w-full bg-zinc-950 border border-zinc-800 rounded-xl px-2.5 py-2 text-xs text-white" />
+            </div>
+            <div>
+              <label class="text-[10px] text-zinc-400 block mb-1">Team Record</label>
+              <input type="text" value="${escapeHTML(state.seasonState.record)}" onchange="updateSeasonField('seasonState', 'record', this.value)" class="w-full bg-zinc-950 border border-zinc-800 rounded-xl px-2.5 py-2 text-xs text-white" />
+            </div>
+          </div>
+          <div>
+            <label class="text-[10px] text-zinc-400 block mb-1">Upcoming Opponent</label>
+            <input type="text" value="${escapeHTML(state.seasonState.opponent)}" onchange="updateSeasonField('seasonState', 'opponent', this.value)" class="w-full bg-zinc-950 border border-zinc-800 rounded-xl px-2.5 py-2 text-xs text-white" />
+          </div>
+          <div>
+            <label class="text-[10px] text-zinc-400 block mb-1">Heisman / National Rank</label>
+            <input type="text" value="${escapeHTML(state.protagonist.heismanRank)}" onchange="updateSeasonField('protagonist', 'heismanRank', this.value)" class="w-full bg-zinc-950 border border-zinc-800 rounded-xl px-2.5 py-2 text-xs text-white" />
+          </div>
+        </div>
+
+        <!-- QB #5 Live Stats -->
+        <div class="p-3.5 rounded-2xl bg-zinc-900/90 border border-zinc-800 space-y-3">
+          <h2 class="text-xs font-bold uppercase tracking-wider text-cu-gold">Jason Broussard (#5) Season Stats</h2>
+          <div class="grid grid-cols-3 gap-2">
+            <div>
+              <label class="text-[10px] text-zinc-400 block mb-1">Pass Yds</label>
+              <input type="number" value="${state.stats.passYds}" onchange="updateSeasonField('stats', 'passYds', this.value)" class="w-full bg-zinc-950 border border-zinc-800 rounded-xl px-2.5 py-2 text-xs font-mono text-white" />
+            </div>
+            <div>
+              <label class="text-[10px] text-zinc-400 block mb-1">Pass TDs</label>
+              <input type="number" value="${state.stats.passTD}" onchange="updateSeasonField('stats', 'passTD', this.value)" class="w-full bg-zinc-950 border border-zinc-800 rounded-xl px-2.5 py-2 text-xs font-mono text-white" />
+            </div>
+            <div>
+              <label class="text-[10px] text-zinc-400 block mb-1">INTs</label>
+              <input type="number" value="${state.stats.ints}" onchange="updateSeasonField('stats', 'ints', this.value)" class="w-full bg-zinc-950 border border-zinc-800 rounded-xl px-2.5 py-2 text-xs font-mono text-white" />
+            </div>
+            <div>
+              <label class="text-[10px] text-zinc-400 block mb-1">Rush Yds</label>
+              <input type="number" value="${state.stats.rushYds}" onchange="updateSeasonField('stats', 'rushYds', this.value)" class="w-full bg-zinc-950 border border-zinc-800 rounded-xl px-2.5 py-2 text-xs font-mono text-white" />
+            </div>
+            <div>
+              <label class="text-[10px] text-zinc-400 block mb-1">Comp %</label>
+              <input type="text" value="${escapeHTML(state.stats.compPct)}" onchange="updateSeasonField('stats', 'compPct', this.value)" class="w-full bg-zinc-950 border border-zinc-800 rounded-xl px-2.5 py-2 text-xs font-mono text-white" />
+            </div>
+            <div>
+              <label class="text-[10px] text-zinc-400 block mb-1">OVR</label>
+              <input type="number" value="${state.protagonist.ovr}" onchange="updateSeasonField('protagonist', 'ovr', this.value)" class="w-full bg-zinc-950 border border-zinc-800 rounded-xl px-2.5 py-2 text-xs font-mono text-cu-gold" />
+            </div>
+          </div>
+        </div>
+
+        <!-- Active Storyline Beats -->
+        <div class="p-3.5 rounded-2xl bg-zinc-900/90 border border-zinc-800 space-y-3">
+          <div>
+            <h2 class="text-xs font-bold uppercase tracking-wider text-cu-gold">Active Storylines & Lore Beats</h2>
+            <p class="text-[10px] text-zinc-400 mt-0.5">Shaun and Jordan automatically reference these in texts.</p>
+          </div>
+
+          <div class="flex gap-2">
+            <input id="new-storyline-input" type="text" placeholder="Add new storyline beat..." class="flex-1 bg-zinc-950 border border-zinc-800 rounded-xl px-3 py-2 text-xs text-white" />
+            <button onclick="addStorylineBeat()" class="px-3 py-2 rounded-xl bg-cu-gold text-black font-bold text-xs">Add</button>
+          </div>
+
+          <div class="space-y-2">
+            ${state.storylines.map((beat, i) => `
+              <div class="p-2.5 rounded-xl bg-zinc-950 border border-zinc-800/90 flex items-start justify-between gap-2">
+                <p class="text-xs text-zinc-200 leading-snug">${escapeHTML(beat)}</p>
+                <button onclick="removeStorylineBeat(${i})" class="text-zinc-500 hover:text-red-400 text-xs px-1">✕</button>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    function renderBiblePersonasTab() {
+      return `
+        <div class="space-y-3">
+          ${Object.keys(state.personas).map(key => {
+            const p = state.personas[key];
+            return `
+              <div class="p-3.5 rounded-2xl bg-zinc-900/90 border border-zinc-800 space-y-2.5">
+                <div class="flex items-center justify-between">
+                  <div>
+                    <span class="text-[10px] font-mono text-cu-gold">${p.badge}</span>
+                    <h3 class="font-bold text-sm text-white">${p.name}</h3>
+                    <p class="text-[11px] text-zinc-400">${p.role}</p>
+                  </div>
+                  <button onclick="navigateTo('chat', '${key}')" class="px-2.5 py-1.5 rounded-xl bg-zinc-800 text-cu-gold text-xs font-semibold">
+                    Text ›
+                  </button>
+                </div>
+
+                <div class="space-y-1.5 pt-1">
+                  <p class="text-[10px] font-mono uppercase text-zinc-400">Strict Persona Guardrails (Editable):</p>
+                  ${p.strictRules.map((rule, idx) => `
+                    <textarea rows="2" onchange="updatePersonaRule('${key}', ${idx}, this.value)" class="w-full bg-zinc-950 border border-zinc-800 rounded-xl p-2 text-[11px] text-zinc-200 leading-snug">${escapeHTML(rule)}</textarea>
+                  `).join('')}
+                </div>
+              </div>
+            `;
+          }).join('')}
+
+          <!-- Add New Character Form -->
+          <form onsubmit="addCustomPersona(event)" class="p-3.5 rounded-2xl bg-zinc-900/70 border border-dashed border-cu-gold/40 space-y-2.5">
+            <h3 class="text-xs font-bold uppercase tracking-wider text-cu-gold">+ Add Series Character</h3>
+            <input id="new-char-name" type="text" required placeholder="Name (e.g., Coach Prime / Elena Vance)" class="w-full bg-zinc-950 border border-zinc-800 rounded-xl px-3 py-2 text-xs text-white" />
+            <input id="new-char-role" type="text" required placeholder="Role (e.g., CU Offensive Coordinator / Beat Reporter)" class="w-full bg-zinc-950 border border-zinc-800 rounded-xl px-3 py-2 text-xs text-white" />
+            <input id="new-char-rule" type="text" placeholder="Primary Persona Rule (e.g., Demands perfection on 3rd down)" class="w-full bg-zinc-950 border border-zinc-800 rounded-xl px-3 py-2 text-xs text-white" />
+            <button type="submit" class="w-full py-2.5 rounded-xl bg-cu-gold text-black font-bold text-xs">Create Isolated Persona</button>
+          </form>
+        </div>
+      `;
+    }
+
+    function renderBibleJsonTab() {
+      return `
+        <!-- Optional Gemini API Integration -->
+        <div class="p-3.5 rounded-2xl bg-zinc-900/90 border border-zinc-800 space-y-2.5">
+          <div class="flex items-center justify-between">
+            <h3 class="text-xs font-bold uppercase tracking-wider text-cu-gold">Live AI Engine (Optional)</h3>
+            <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-zinc-800 text-emerald-400">${geminiApiKey ? 'API CONNECTED' : 'BUILT-IN ENGINE'}</span>
+          </div>
+          <p class="text-[11px] text-zinc-400 leading-relaxed">
+            Works 100% out-of-the-box with our context-aware persona engine. Optionally paste a Gemini API key below for dynamic LLM responses bound to your Season Bible rules.
+          </p>
+          <div class="flex gap-2">
+            <input id="gemini-key-input" type="password" value="${escapeHTML(geminiApiKey)}" placeholder="AIzaSy... (Optional Gemini Key)" class="flex-1 bg-zinc-950 border border-zinc-800 rounded-xl px-3 py-2 text-xs text-white font-mono" />
+            <button onclick="saveGeminiKey()" class="px-3 py-2 rounded-xl bg-cu-gold text-black font-bold text-xs">Save</button>
+          </div>
+        </div>
+
+        <!-- Export / Import JSON -->
+        <div class="p-3.5 rounded-2xl bg-zinc-900/90 border border-zinc-800 space-y-2.5">
+          <h3 class="text-xs font-bold uppercase tracking-wider text-cu-gold">Season Bible JSON Backup</h3>
+          <textarea id="bible-json-area" rows="9" class="w-full bg-zinc-950 border border-zinc-800 rounded-xl p-2.5 text-[10px] font-mono text-zinc-300">${escapeHTML(JSON.stringify(state, null, 2))}</textarea>
+          <div class="grid grid-cols-3 gap-2">
+            <button onclick="exportBibleJSON()" class="py-2 rounded-xl bg-zinc-800 text-white font-semibold text-xs">Copy JSON</button>
+            <button onclick="importBibleJSON()" class="py-2 rounded-xl bg-cu-gold text-black font-bold text-xs">Import JSON</button>
+            <button onclick="resetBibleToDefault()" class="py-2 rounded-xl bg-red-950/70 border border-red-800/50 text-red-300 font-semibold text-xs">Reset</button>
+          </div>
+        </div>
+      `;
+    }
+
+    // -------------------------------------------------------------------------
+    // SCREEN 5: NIL & BRAND HUB (CRESTLINE SPORTS PORTAL)
+    // -------------------------------------------------------------------------
+    function renderNilHub() {
+      return `
+        <div class="p-4 space-y-4 bg-zinc-950 min-h-full app-view-enter">
+          <div class="flex items-center justify-between">
+            <div>
+              <p class="text-[10px] font-mono uppercase tracking-widest text-cu-gold">Crestline Sports Portal</p>
+              <h1 class="text-lg font-extrabold text-white">JB #5 NIL Portfolio</h1>
+            </div>
+            <button onclick="navigateTo('chat', 'jordan')" class="px-3 py-1.5 rounded-xl bg-cu-gold/15 border border-cu-gold/40 text-cu-gold text-xs font-bold">
+              Message Jordan
+            </button>
+          </div>
+
+          <!-- Valuation Summary -->
+          <div class="p-4 rounded-2xl bg-gradient-to-br from-zinc-900 to-black border border-cu-gold/40 flex items-center justify-between">
+            <div>
+              <p class="text-[10px] font-mono uppercase text-zinc-400">Est. Annual NIL Valuation</p>
+              <p class="text-2xl font-black text-cu-gold mt-0.5">$67,700</p>
+              <p class="text-[11px] text-emerald-400 mt-1">▲ +40% inbound interest (${state.seasonState.record})</p>
+            </div>
+            <div class="text-right">
+              <span class="px-2.5 py-1 rounded-lg bg-zinc-800 text-[10px] font-mono text-zinc-200">REP: J. ELLIS</span>
+            </div>
+          </div>
+
+          <!-- Deal Cards -->
+          <div class="space-y-3">
+            ${state.nilDeals.map(deal => {
+              const isPending = deal.status.toLowerCase().includes('pending');
+              return `
+                <div class="p-3.5 rounded-2xl bg-zinc-900/90 border ${isPending ? 'border-cu-gold/60' : 'border-zinc-800'} space-y-2.5">
+                  <div class="flex items-start justify-between gap-2">
+                    <div>
+                      <span class="text-[10px] font-mono text-zinc-400 uppercase">${deal.category}</span>
+                      <h3 class="font-bold text-sm text-white">${deal.brand}</h3>
+                    </div>
+                    <span class="px-2 py-0.5 rounded-full text-[10px] font-bold ${
+                      isPending ? 'bg-cu-gold text-black' : 'bg-emerald-950 text-emerald-400 border border-emerald-500/30'
+                    }">${deal.status}</span>
+                  </div>
+
+                  <p class="text-lg font-mono font-extrabold text-cu-gold">${deal.value}</p>
+                  <p class="text-xs text-zinc-300"><strong class="text-zinc-400">Deliverable:</strong> ${deal.deliverable}</p>
+                  <p class="text-[11px] text-zinc-400 italic">"${deal.notes}"</p>
+
+                  ${isPending ? `
+                    <button onclick="signNilDeal('${deal.id}')" class="w-full py-2.5 rounded-xl bg-cu-gold text-black font-extrabold text-xs active:scale-95 transition">
+                      Execute & Sign Contract
+                    </button>
+                  ` : ''}
+                </div>
+              `;
+            }).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    // -------------------------------------------------------------------------
+    // SCREEN 6: BOULDER BUZZ (CAMPUS & NATIONAL SOCIAL FEED)
+    // -------------------------------------------------------------------------
+    function renderBoulderBuzz() {
+      return `
+        <div class="p-4 space-y-3.5 bg-zinc-950 min-h-full app-view-enter">
+          <div class="flex items-center justify-between border-b border-zinc-900 pb-3">
+            <div>
+              <h1 class="text-lg font-extrabold text-white">Boulder Buzz</h1>
+              <p class="text-[11px] text-zinc-400">Trending around Folsom Field & The Hill</p>
+            </div>
+            <span class="px-2.5 py-1 rounded-full bg-sky-500/15 text-sky-400 text-[10px] font-mono font-bold">#SkoBuffs</span>
+          </div>
+
+          <div class="space-y-3">
+            ${state.socialFeed.map(post => `
+              <div class="p-3.5 rounded-2xl bg-zinc-900/80 border border-zinc-800/90 space-y-2">
+                <div class="flex items-center justify-between">
+                  <div class="flex items-center gap-2">
+                    <div class="w-8 h-8 rounded-full bg-zinc-800 border border-zinc-700 flex items-center justify-center font-bold text-xs text-cu-gold">
+                      ${post.name[0]}
+                    </div>
+                    <div>
+                      <div class="flex items-center gap-1">
+                        <span class="font-bold text-xs text-white">${post.name}</span>
+                        ${post.verified ? `<span class="text-sky-400 text-xs">✔</span>` : ''}
+                      </div>
+                      <p class="text-[10px] text-zinc-500">${post.handle}</p>
+                    </div>
+                  </div>
+                  <span class="text-[10px] font-mono text-zinc-500">${post.time}</span>
+                </div>
+                <p class="text-xs text-zinc-200 leading-relaxed">${post.body}</p>
+                <div class="flex items-center gap-5 pt-1 text-[11px] text-zinc-500 font-mono">
+                  <span>♥ ${post.likes}</span>
+                  <span>↻ ${post.reposts}</span>
+                </div>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    // -------------------------------------------------------------------------
+    // SCREEN 7: PLAYBOOK & FILM (QB #5 WEEKLY TRACKER)
+    // -------------------------------------------------------------------------
+    function renderPlaybook() {
+      return `
+        <div class="p-4 space-y-4 bg-zinc-950 min-h-full app-view-enter">
+          <div>
+            <p class="text-[10px] font-mono uppercase tracking-widest text-cu-gold">${state.seasonState.week} Gameplan</p>
+            <h1 class="text-lg font-extrabold text-white">${state.seasonState.opponent}</h1>
+            <p class="text-xs text-zinc-400 mt-0.5">${state.seasonState.location} • ${state.seasonState.weather}</p>
+          </div>
+
+          <!-- Weekly Coach & Brand Objectives -->
+          <div class="space-y-2.5">
+            <h2 class="text-xs font-bold uppercase tracking-wider text-zinc-400">Weekly Objectives (Tap to Complete)</h2>
+            ${state.playbookGoals.map(g => `
+              <div onclick="toggleGoal('${g.id}')" class="cursor-pointer p-3.5 rounded-2xl bg-zinc-900/90 border ${g.done ? 'border-emerald-500/40 bg-emerald-950/20' : 'border-zinc-800'} flex items-center justify-between gap-3 transition">
+                <div>
+                  <p class="text-xs font-bold ${g.done ? 'line-through text-zinc-400' : 'text-white'}">${g.title}</p>
+                  <p class="text-[10px] font-mono text-cu-gold mt-0.5">${g.reward}</p>
+                </div>
+                <div class="w-6 h-6 rounded-lg border ${g.done ? 'bg-emerald-500 border-emerald-400 text-black' : 'border-zinc-600'} flex items-center justify-center font-bold text-xs">
+                  ${g.done ? '✓' : ''}
+                </div>
+              </div>
+            `).join('')}
+          </div>
+
+          <!-- Chemistry Link with Shaun Gathers -->
+          <div class="p-3.5 rounded-2xl bg-zinc-900/80 border border-amber-500/30 space-y-2">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold text-amber-400">QB1 ↔ TE1 Chemistry (Shaun Gathers)</span>
+              <span class="font-mono text-xs font-bold text-white">96 / 100</span>
+            </div>
+            <div class="w-full h-2 rounded-full bg-zinc-800 overflow-hidden">
+              <div class="h-full bg-gradient-to-r from-amber-500 to-cu-gold" style="width: 96%"></div>
+            </div>
+            <p class="text-[11px] text-zinc-400">Unlocks high-point redzone fade audible when lined up boundary-side.</p>
+          </div>
+        </div>
+      `;
+    }
+
+    function escapeHTML(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    // Boot App
+    render();
+  </script>
+</body>
+</html>
