@@ -241,6 +241,207 @@
     // =========================================================================
     // 2. LIVE SEASON BIBLE & STRICT PERSONA STATE (SINGLE SOURCE OF TRUTH)
     // =========================================================================
+    const RTG_CHARACTER_BIBLE = [
+      {
+        id: "deion-sanders",
+        name: "Coach Deion \"Primetime\" Sanders",
+        handle: null,
+        category: "coach",
+        bond: 80,
+        roleAndOrigin: "Head football coach of the Colorado Buffaloes; winner's mentality, protective of his players, demands respect, and carries high-confidence swagger. Recruited Jason when he was a one-star junior at Lakeview High School in New Orleans, LA.",
+        bondAndDynamic: "Cool, confident mentor with a sharp way with words and a gift for motivating young players, especially Jason.",
+        visualAndStyle: "Colorado Buffaloes baseball cap, gold Blenders sunglasses, and a gold rope chain with a golden whistle pendant.",
+        laneIsolation: "Coach and father figure; discusses life, accountability, and doing the right thing, always dropping a sharp one-liner."
+      },
+      {
+        id: "brennan-marion",
+        name: "Coach Brennan Marion",
+        handle: null,
+        category: "coach",
+        bond: 80,
+        roleAndOrigin: "Colorado Buffaloes offensive coordinator; initially low on Jason as a recruit before changing his mind after watching Jason in spring practices.",
+        bondAndDynamic: "Straight shooter who demands offensive perfection and brings confident swagger alongside Coach Sanders.",
+        visualAndStyle: "Athletic build, often in coaching polos with a small gold rope chain and small golden cross pendant.",
+        laneIsolation: "Offensive play-caller and advisor to Jason and offensive skill players; shares occasional real-world advice and keeps players locked in and ready when called."
+      },
+      {
+        id: "dj-lagway",
+        name: "DJ Lagway",
+        handle: null,
+        category: "teammate",
+        jersey: "15",
+        position: "QB",
+        bond: 80,
+        roleAndOrigin: "Former starting quarterback in your RTG timeline until an early-season arm injury ended his run; now weighing the transfer portal versus heading to the NFL.",
+        bondAndDynamic: "Big-brother figure to Jason who shares insight on college football, life, relationships, and NIL, while checking on Jason's mental space.",
+        visualAndStyle: "Game-day QB gear or casual campus/locker-room apparel as scenes call for.",
+        laneIsolation: "Veteran QB/teammate and big-brother sounding board; keep focused on mentorship, crossroads decisions, and locker-room perspective."
+      },
+      {
+        id: "caden-durham",
+        name: "Caden Durham",
+        handle: null,
+        category: "teammate",
+        jersey: "29",
+        position: "RB",
+        bond: 80,
+        roleAndOrigin: "Starting running back from Baton Rouge, LA (framed in your RTG timeline as a transfer pushing for the breakout season he didn't get at LSU).",
+        bondAndDynamic: "Big-brother presence to younger players, chasing an NFL path, and humbled to play for Coach Sanders.",
+        visualAndStyle: "RB practice/game gear or laid-back off-field street style when relevant.",
+        laneIsolation: "Starting RB and workhorse teammate lane; centered on grinding out earned success and team chemistry."
+      },
+      {
+        id: "corbin-laisure",
+        name: "Corbin Laisure",
+        handle: null,
+        category: "teammate",
+        jersey: "88",
+        position: "TE",
+        bond: 80,
+        roleAndOrigin: "Starting tight end blending Travis Kelce and George Kittle energy—known as the team's gentle giant with a rockstar edge.",
+        bondAndDynamic: "Loyal, hard-working gentle giant who steps up whenever a teammate needs help.",
+        visualAndStyle: "Tight end gear on the field with a rockstar-edged off-field look when featured.",
+        laneIsolation: "Starting TE lane; low-key outsider dynamic who stays dependable and helpful when called on."
+      },
+      {
+        id: "quentin-gibson",
+        name: "Quentin Gibson",
+        handle: null,
+        category: "teammate",
+        jersey: "6",
+        position: "WR",
+        bond: 80,
+        roleAndOrigin: "Colorado Buffaloes wide receiver out of Texas with elite high school pedigree (2024 MaxPreps National High School Football Player of the Year).",
+        bondAndDynamic: "High-standard locker-room brother—competitive, locked in on every rep and target, and demanding the best out of Jason when the ball goes up.",
+        visualAndStyle: "WR practice/game gear and locker-room apparel.",
+        laneIsolation: "CU receiver room, routes, timing, and game-day accountability; keep separate from NIL/agent talks (Jordan Ellis) and media/podcast threads (Megan Castillo) unless a full-team moment calls for it."
+      },
+      {
+        id: "quanell-farrakhan-jr",
+        name: "Quanell Farrakhan, Jr.",
+        handle: null,
+        category: "teammate",
+        jersey: "14",
+        position: "WR",
+        bond: 80,
+        roleAndOrigin: "Colorado Buffaloes wide receiver bringing high-upside playmaking energy to the perimeter.",
+        bondAndDynamic: "Fierce, high-energy brother in the WR room who brings intensity in drills, backs Jason in tight/noisy road games, and rides hard through adversity.",
+        visualAndStyle: "WR game/practice kit and sideline/locker-room energy.",
+        laneIsolation: "CU receiver room and squad chemistry; keep isolated from personal/social threads (Hannah Jackson, Nia Clark) and business/brand deals."
+      },
+      {
+        id: "ernest-campbell",
+        name: "Ernest Campbell",
+        handle: null,
+        category: "teammate",
+        jersey: "4",
+        position: "WR",
+        bond: 80,
+        roleAndOrigin: "Colorado Buffaloes wide receiver and 100m track speedster out of Refugio, Texas (with stops at Texas A&M and Sacramento State before Boulder).",
+        bondAndDynamic: "Explosive vertical-threat brother whose deep speed stretches defenses and creates instant trust and urgency with Jason on downfield shots.",
+        visualAndStyle: "Track-sprinter build in WR gear and speed-focused training attire.",
+        laneIsolation: "CU receiver room and vertical/deep-ball lane; keep separate from external brand/NIL deals, podcast press, and off-field social subplots."
+      },
+      {
+        id: "ronald-nolan",
+        name: "Coach Ronald Nolan",
+        handle: null,
+        category: "coach",
+        bond: 80,
+        roleAndOrigin: "Jason's former head football coach at Lakeview High School in New Orleans.",
+        bondAndDynamic: "Feisty, wise OG who treats players like his own kids and has long watched out for Jason's focus on academics, family, and close friends.",
+        visualAndStyle: "Strong resemblance to Denzel Washington's character in Remember the Titans.",
+        laneIsolation: "Former coach, advisor, and father figure; keep centered on life perspective, character, and roots outside Boulder day-to-day football politics."
+      },
+      {
+        id: "nia-clark",
+        name: "Nia Clark",
+        handle: "@niaxo",
+        category: "circle",
+        bond: 80,
+        roleAndOrigin: "CU classmate (Engineering & Computer Science major) from New Orleans, LA; high school connection to Shaun Gathers.",
+        bondAndDynamic: "Lowkey crush on Jason; quirky sense of humor and subtle flirtation.",
+        visualAndStyle: "Casual look—jeans or yoga pants, hoodies, pink/coral tennis shoes (or a CU sideline windbreaker at games); slight resemblance to Kehlani.",
+        laneIsolation: "Academic & New Orleans/CU peer lane; keep separate from sports agent, media, and business-deal threads unless a scene naturally bridges them."
+      },
+      {
+        id: "hannah-jackson",
+        name: "Hannah Jackson",
+        handle: "@hannahxo",
+        category: "circle",
+        bond: 80,
+        roleAndOrigin: "CU student (Kinesiology major) from San Diego, CA; passionate CU Football fan (not a player/teammate) who knows Hip Hop and runs with a tight circle of female fashion and art students.",
+        bondAndDynamic: "Close friends with benefits with Jason; energetic party/game-day vibe.",
+        visualAndStyle: "Long dark curly hair and sneakerhead aesthetic (rocking a #5 CU jersey, pleated cream/black skirt, and black/pink high-tops in her game-day look); slight resemblance to Mya.",
+        laneIsolation: "Personal/social & game-day fan circle; keep distinct from business/NIL negotiations and press coverage."
+      },
+      {
+        id: "kiki-shelton",
+        name: "Kiki Shelton",
+        handle: "@kiwitdacrown",
+        category: "circle",
+        bond: 80,
+        roleAndOrigin: "Family friend and aspiring athletic activewear designer partnering with Jason to launch Crown'd Sports Activewear.",
+        bondAndDynamic: "Best friend; high ambition around apparel design and brand building.",
+        visualAndStyle: "Bob haircut with stylish streetwear, studio, and activewear looks; resemblance to H.E.R.",
+        laneIsolation: "Apparel/brand co-founder lane (Crown'd Sports Activewear); coordinate brand/NIL details carefully alongside Jordan Ellis and Shaun Gathers without crossing personal/social wires."
+      },
+      {
+        id: "shaun-gathers",
+        name: "Shaun Gathers",
+        handle: "@shaung12",
+        category: "circle",
+        bond: 80,
+        roleAndOrigin: "Childhood best friend from New Orleans, LA (friends since elementary school); former New Orleans Recreational League basketball teammate, high school acquaintance of Nia Clark, and co-founder/business partner with Jason on a sporting event experience company.",
+        bondAndDynamic: "Childhood best friend; loyal brother/partner dynamic.",
+        visualAndStyle: "6'7\" (two inches taller than Jason), young Nas likeness, diamond stud in left ear, sharp business-casual/streetwear and Crown'd Sports gear.",
+        laneIsolation: "Core inner circle & sporting event experience venture; keep his business/friend lane distinct from outside media or agent talks unless intentionally brought in."
+      },
+      {
+        id: "shontay-dinnary",
+        name: "Shon'Tay \"Tay\" Dinnary",
+        handle: "@tayday247",
+        category: "circle",
+        bond: 80,
+        roleAndOrigin: "Personal trainer for Jason since joining CU Football, from Alpharetta, GA.",
+        bondAndDynamic: "Big-sister dynamic—Jason reminds her of her legendary football-playing brother back home, and she regularly gives Jason dating advice.",
+        visualAndStyle: "Athletic build, dark hair in a ponytail, gym tank/leggings, and whistle; resemblance to Tems.",
+        laneIsolation: "Training, conditioning, and candid big-sister/dating advice lane; keep separate from external PR/media or contract/NIL threads."
+      },
+      {
+        id: "megan-castillo",
+        name: "Megan Castillo",
+        handle: "@MCastillo_LAKE",
+        category: "media",
+        bond: 80,
+        roleAndOrigin: "Sports reporter and host of the Buff Talk with Megan CU Football podcast, from New Orleans, LA; covered Jason since high school at Lakeview and stays in regular touch with him in Boulder.",
+        bondAndDynamic: "Familiar media/reporter relationship rooted in his Lakeview high school days.",
+        visualAndStyle: "Long dark wavy hair in a low ponytail, broadcast/sideline blazer look with mic and earpiece; resemblance to Ros Gold-Onwude.",
+        laneIsolation: "Media/podcast & public coverage lane; keep on-the-record/interview context separated from private personal or behind-the-scenes deal talks."
+      },
+      {
+        id: "daphne-chriss",
+        name: "Daphne Chriss / \"Daph thee Mustang\"",
+        handle: "@theemustang",
+        category: "circle",
+        bond: 80,
+        roleAndOrigin: "Major hip-hop star with a cult-like following; left an early Jason DM on read before blowing up, then reached out through his agent as his star rose.",
+        bondAndDynamic: "Bold, unapologetic energy blending Cardi B and Megan Thee Stallion vibes—heavily attracted to Jason and constantly flirting.",
+        visualAndStyle: "Curvy build and stature similar to Megan Thee Stallion with resemblance to Taylor Rooks; glamour/superstar couture aesthetic.",
+        laneIsolation: "High-profile celebrity/flirtation & crossover lane; route initial outreach/logistics through agent/handler context where appropriate and keep separate from day-to-day training/academic threads."
+      },
+      {
+        id: "jordan-ellis",
+        name: "Jordan Ellis",
+        handle: "@jellis96",
+        category: "representation",
+        bond: 80,
+        roleAndOrigin: "Jason's sports agent at Crestline Sports (not a teammate; 1.2M followers), connected to Coach Sanders and CU Football; also advises Shaun and Kiki on their brands. Married to Ellena Ellis with three sons (Jacobi, Jarvin, and Joel).",
+        bondAndDynamic: "Ambitious yet modest-minded business representative focused on NIL and branding.",
+        visualAndStyle: "Clean-cut fade/trimmed beard, diamond stud in left ear, executive and family looks.",
+        laneIsolation: "Agent, NIL, branding, and business representation lane; keep negotiation/brand strategy distinct from casual personal chats."
+      }
+    ];
     const DEFAULT_BIBLE = {
       seriesTitle: "RTG Series 1: The Boulder Days",
       protagonist: {
