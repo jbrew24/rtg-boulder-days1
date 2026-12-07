@@ -10,7 +10,7 @@
 
   <!-- Inline Dynamic PWA Web App Manifest -->
   <link rel="manifest" id="pwa-manifest" />
-
+<link rel="icon" type="image/png" sizes="512x512" href="./icon-512.png" />
   <!-- Fonts: Inter & JetBrains Mono -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -218,12 +218,19 @@
         theme_color: "#CFB87C",
         orientation: "portrait",
         icons: [
-          {
-            src: "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'><rect width='192' height='192' rx='42' fill='%2309090B'/><text x='96' y='125' font-size='88' font-weight='900' font-family='sans-serif' text-anchor='middle' fill='%23CFB87C'>5</text></svg>",
-            sizes: "192x192",
-            type: "image/svg+xml"
-          }
-        ]
+        {
+          src: "https://jbrew24.github.io/rtg-boulder-days1/icon-512.png",
+          sizes: "512x512",
+          type: "image/png",
+          purpose: "any"
+        },
+        {
+          src: "https://jbrew24.github.io/rtg-boulder-days1/icon-512.png",
+          sizes: "512x512",
+          type: "image/png",
+          purpose: "maskable"
+        }
+      ]
       };
       const blob = new Blob([JSON.stringify(manifestData)], { type: 'application/json' });
       const manifestURL = URL.createObjectURL(blob);
