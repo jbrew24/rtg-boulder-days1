@@ -878,60 +878,472 @@ Keep response concise like a real text message (1-3 short paragraphs max). Never
       return `Protagonist: ${state.protagonist.name} (${state.protagonist.jersey}, ${state.protagonist.position}). Record: ${s.record}. Current Week: ${s.week} ${s.opponent}. Stats: ${st.passYds} pass yds, ${st.passTD} TDs, ${st.ints} INTs, ${st.rushYds} rush yds. Storylines: ${state.storylines.join(' | ')}. NIL Deals: ${deals}.`;
     }
 
-    function runLocalPersonaEngine(personaId, userMessage) {
-      const msg = userMessage.toLowerCase();
-      const s = state.seasonState;
-      const st = state.stats;
-      const pendingDeal = state.nilDeals.find(d => d.status.toLowerCase().includes('pending'));
-      const activeDeal = state.nilDeals.find(d => d.status.toLowerCase().includes('active'));
-      const latestStory = state.storylines[0] || "big week ahead in Boulder";
+  // ============================================================================
+// SAINTZ-OS v2: LANE-DRIVEN OFFLINE PERSONA ENGINE (9 CORE CAST + FALLBACKS)
+// ============================================================================
 
-      if (personaId === 'shaun') {
-        if (msg.includes('nil') || msg.includes('jordan') || msg.includes('deal') || msg.includes('money') || msg.includes('brand') || msg.includes('contract')) {
-          return `Man let Suit-and-Tie Jordan handle all that paperwork 😂 As long as that Sink Burgers tab stays active for both of us, we golden. Just stay locked in for ${s.opponent}—we ${s.record} and nobody in Boulder trying to see us lose focus.`;
-        }
-        if (msg.includes('game') || msg.includes('baylor') || msg.includes('play') || msg.includes('route') || msg.includes('film') || msg.includes('opponent')) {
-          return `Bro I already peeped their DBs on tape—their tallest corner is like 6'0" on a good day. When we get inside the 20 against ${s.opponent}, you already know where that ball going. Keep stacking on top of that ${st.passYds} yards and ${st.passTD} TDs twin.`;
-        }
-        if (msg.includes('food') || msg.includes('eat') || msg.includes('hungry') || msg.includes('hill') || msg.includes('sink')) {
-          return `Say less!! Meet me downstairs in 5, I'm grabbing my keys. Being 6'7" burns like 5,000 calories just walking across campus in this ${s.weather} weather 💀`;
-        }
-        if (msg.includes('heisman') || msg.includes('stats') || msg.includes('media') || msg.includes('hype')) {
-          return `Look, ${state.protagonist.heismanRank} is crazy fire and everybody back home watching, but you know how we operate: 1-0 every week. Right now ${latestStory.toLowerCase()}, so let's keep our foot on the gas.`;
-        }
-        const shaunDefaults = [
-          `Facts bro. Hey, you hopping on the sticks later tonight after recovery or you crashing early before ${s.week}?`,
-          `Twin you already know I got your back on and off the field. We ${s.record} right now and Folsom is gonna be rocking for ${s.opponent}.`,
-          `Lowkey crazy how far we came from throwing routes in the park back home to running Boulder. Stay locked in JB5, Saturday is ours.`
-        ];
-        return shaunDefaults[Math.floor(Math.random() * shaunDefaults.length)];
+const RTG_LANE_PROFILES = {
+  shaun: {
+    id: "shaun",
+    name: "Shaun Gathers",
+    handle: "@shaung12",
+    nicknames: ["Jay B", "Jay Bizzle", "Jay"],
+    offLimits: [
+      {
+        keywords: ["nil", "contract", "endorsement", "agent", "deal", "sponsor", "toyota", "money"],
+        reply: "nah homie u already know i dont touch contract paperwork — Jordan should be able to handle that. imma hustla on the experience side, let him deal with the suits"
+      },
+      {
+        keywords: ["playbook", "scheme", "coverage", "blitz", "audible", "route", "formation", "x's", "gameplan", "game plan"],
+        reply: "man u better holla at your coaches about playbooks 😂 i just wanna see u air it out saturday so our game day setup goes crazy"
       }
+    ],
+    intents: {
+      greeting: [
+        "waaaaa, whats good jay! how boulder treating u today",
+        "yo jay bizzle! just bumped some old juvenile on the way down canal street, made me think bout u out there in the mountains",
+        "waaaaa jay b, tell me u staying locked in out there"
+      ],
+      business: [
+        "i think this is an opportunity we need to consider. if we lock in the vip tailgate pass + crown'd pop-up before the next home game, boulder gonna feel like canal street on classic weekend",
+        "imma hustla homie u kno imma handle that. i already got two vendors back home asking how we shipping merch out to colorado",
+        "bro imagine bounce music echoing right outside folsom field before kickoff. that game day experience gonna print"
+      ],
+      crownd: [
+        "me and kiki been going back and forth all week on the crown'd samples — she got that metairie work ethic fr, them activewear fits look crazy",
+        "kiki told me to tell u stop slacking on sending her your sizing notes for the new crown'd compression gear lol"
+      ],
+      nia: [
+        "hold up... u aint tell me nia clark from newman high was up there at cu with u?? bro she been having a crush on u since tenth grade stop playing 😂",
+        "man nia lowkey acting shy in class just to get u to help her study, dont fumble that jay bizzle"
+      ],
+      women: [
+        "man forget the altitude, how the women of colorado university looking?! u representing the 504 out there u better be moving right",
+        "jay b u know how coach ronald nolan used to lose his mind throwing gatorade on the refs whenever we got distracted 😂 stay sharp out there"
+      ],
+      game: [
+        "man i cannot wait to fly out for the next home game, i miss gene's po'boys already but i need to see folsom field live",
+        "coach prime post game comments had everybody back home talking! u got the whole city tuned in jay b"
+      ]
+    },
+    general: [
+      "imma hustla homie u kno imma handle that. just tell me when u free to chop it up",
+      "man i need a shrimp po'boy from gene's right now, i know u missing real seasoning out there in boulder 😂",
+      "i think this is an opportunity we need to consider — let's lock in our next move after your practice"
+    ]
+  },
 
-      if (personaId === 'jordan') {
-        if (msg.includes('sign') || msg.includes('accept') || msg.includes('approve') || msg.includes('deal') || msg.includes('flatirons') || msg.includes('nil')) {
-          const dealInfo = pendingDeal
-            ? `${pendingDeal.brand} (${pendingDeal.value} — ${pendingDeal.deliverable})`
-            : (activeDeal ? `${activeDeal.brand} (${activeDeal.value})` : "our Q3 Mountain West portfolio");
-          return `Understood, Jason. I will instruct Crestline's legal team to countersign ${dealInfo} immediately. Tying your deliverables to your ${s.record} momentum maximizes conversion metrics ahead of ${s.week}.`;
-        }
-        if (msg.includes('shaun') || msg.includes('food') || msg.includes('gaming') || msg.includes('hill')) {
-          return `I appreciate the camaraderie you and Shaun have built—sponsors actually love the authentic teammate dynamic, as we saw with Sink Burgers. However, let's ensure all public appearances this week stay aligned with our pre-game media schedule.`;
-        }
-        if (msg.includes('stats') || msg.includes('heisman') || msg.includes('game') || msg.includes('baylor') || msg.includes('media')) {
-          return `From a market valuation standpoint, ${st.passYds} passing yards and ${st.passTD} touchdowns through ${s.record} puts you squarely in the national spotlight (${state.protagonist.heismanRank}). A clean, turnover-free showcase ${s.opponent} will allow me to push our asking rate up 25% next week.`;
-        }
-        const jordanDefaults = [
-          `Noted, Jason. With "${latestStory}" driving national headlines, Crestline is positioning you for tier-one national endorsements rather than one-off local spots. Focus on ${s.opponent}; I will handle the executive calls.`,
-          `That aligns with our Q3 roadmap. Remember, every prime-time snap in ${s.week} directly impacts your brand equity and long-term draft stock. Let me know if you need talking points before your postgame presser.`,
-          `I've updated your Crestline brand deck with your latest metrics (${st.passYds} YDS, ${st.qbr} QBR). Keep executing on Saturdays and leave the commercial negotiations to my desk.`
-        ];
-        return jordanDefaults[Math.floor(Math.random() * jordanDefaults.length)];
+  jordan: {
+    id: "jordan",
+    name: "Jordan Ellis",
+    handle: "@jellis96",
+    nicknames: ["Jay", "My Young Gun"],
+    offLimits: [
+      {
+        keywords: ["playbook", "scheme", "coverage", "blitz", "audible", "formation", "gameplan", "game plan", "read"],
+        reply: "I’m not the X’s and O’s guy, My Young Gun — you’re better off talking to Coach Prime and his guys on that front. Once you dominate Saturday, I’ll turn that tape into leverage."
       }
+    ],
+    intents: {
+      greeting: [
+        "Jay! Good hearing from you. Ellena and the boys were just asking how Boulder is treating you.",
+        "My Young Gun! Hope class and film went smooth today. What’s on your mind?"
+      ],
+      nil: [
+        "Jay! We’re on the boards again big fella! Two regional brands just inquired about Q4 appearances.",
+        "Remember how we started with that local Toyota dealership back at Lakeview? Everything we’re building now scales ten times bigger if we protect your brand equity.",
+        "We’ll make something out of nothing, we were born for this. Let me review the deliverables before you sign anything."
+      ],
+      business: [
+        "Pairing your game-day venture with Shaun and Kiki’s Crown’d line is smart vertical integration — you own the audience and the apparel.",
+        "Keep Shaun focused on operations and Kiki on product quality. I’ll make sure the IP and split agreements protect all three of you."
+      ],
+      women: [
+        "Keep your head on a swivel, Jay. Between campus attention and Daph thee Mustang asking about you, don't let distractions cost you focus on the field or in class.",
+        "I introduced you to Daphne because she understands high-level branding — just don't get shy on me now, My Young Gun."
+      ],
+      game: [
+        "Every prime-time snap raises your valuation, Jay. Stay disciplined, handle business on Saturday, and let Crestline handle the calls Monday morning.",
+        "You’re more than you can imagine my guy. Go get it!"
+      ]
+    },
+    general: [
+      "You’re more than you can imagine my guy. Go get it!",
+      "Ellena, Jacobi, Jarvin, and Joel all say keep making them proud out there. You’re family to us, Jay.",
+      "Move like a mogul, stay humble in the locker room, and keep your grades locked in."
+    ]
+  },
 
-      const customRule = persona.strictRules[0] || persona.role;
-      return `[${persona.name} • ${persona.role}]: Regarding "${userMessage}" — keeping ${s.week} (${s.record}) and your ${st.passYds} passing yards in mind: ${customRule}`;
+  nia: {
+    id: "nia",
+    name: "Nia Clark",
+    handle: "@niaxo504",
+    nicknames: ["Jay", "Superstar", "NOLA Boy", "Study Buddy"],
+    offLimits: [
+      {
+        keywords: ["nil", "contract", "agent", "deal", "sponsor", "money", "playbook", "scheme", "blitz", "audible"],
+        reply: "bey-bey, i know u lyin 😂 i'm an engineering and cs major, not your agent or your OC. ask me about our python lab instead!"
+      }
+    ],
+    intents: {
+      greeting: [
+        "so superstar, you’ve been m.i.a. huh",
+        "hey nola boy, u actually surviving this colorado weather or freezing?"
+      ],
+      school: [
+        "okay study buddy you know some stuff! i still got a 4.0 to protect though so don't think i'm carrying our cs group project by myself",
+        "you a cutie, but kinda slow huh 😂 look at line 14 on the problem set again, u missed a bracket"
+      ],
+      nola: [
+        "man i miss a real second line back home so bad... nobody out here in boulder knows how to season food or dance",
+        "wait u know shaun gathers from newman?! small world, he was always the loud popular guy at school lol"
+      ],
+      game: [
+        "i mean... your stats saturday were meh 😌 jk jk you actually looked pretty decent out there superstar",
+        "me and my girls were screaming in the student section, don't let it go to your head though"
+      ],
+      flirt: [
+        "bey-bey, i know u lyin — why u always messing with me when i'm trying to focus",
+        "your curly hair actually looks good today... luv u - jk jkfr 🙈"
+      ]
+    },
+    general: [
+      "so superstar, you’ve been m.i.a. huh — we still studying before class or u too famous now?",
+      "you a cutie, but kinda slow huh 😂 text me when u out of practice",
+      "nola boy, i swear u bring uptown energy everywhere u go on this campus"
+    ]
+  },
+
+  hannah: {
+    id: "hannah",
+    name: "Hannah Jackson",
+    handle: "@hannahbwildin619",
+    nicknames: ["Cuzo", "Hotboy", "Soulja Slim"],
+    offLimits: [
+      {
+        keywords: ["nil", "contract", "agent", "deal", "playbook", "scheme", "blitz", "relationship", "girlfriend", "dating"],
+        reply: "chill cuzo 😂 u know i don't do all that serious contract or label talk. keep it fun and lowkey"
+      }
+    ],
+    intents: {
+      greeting: [
+        "fasho, what's the move soulja slim 👀",
+        "yo hotboy, u out of practice yet or still locked in?"
+      ],
+      sneakers: [
+        "u gotta peep the new drops i posted in my story, jointz iz fya — those new balance and saucony colorways went stupid",
+        "my girls in the fashion studio were just roasting half the team's tunnel fits, good thing i keep u laced cuzo"
+      ],
+      music: [
+        "had kendrick on repeat all morning walking to kinesiology lab, nobody touching his pen rn",
+        "put on that track we talked about and pull up later — keep it on the hush though, my friends ask too many questions"
+      ],
+      game: [
+        "u really locked in when we needed a score, soulja slim lol — half the guys on the roster been trying to slide in my dms all week too 🙄",
+        "don't make me beat chu up if u start missing easy throws saturday 😂"
+      ],
+      flirt: [
+        "u remember the last time we made a bet 😈",
+        "don’t start sumptin u can’t finish luv... slide thru after 9 and act normal if my roommates are in the living room"
+      ]
+    },
+    general: [
+      "fasho, just keep our linkups lowkey cuzo — my friends don't need to know everything",
+      "u remember the last time we made a bet 😈",
+      "don't make me beat chu up, text me when u done with film"
+    ]
+  },
+
+  kiki: {
+    id: "kiki",
+    name: "Kiki Shelton",
+    handle: "@kiwitdacrown",
+    nicknames: ["Jay B", "Jay"],
+    offLimits: [
+      {
+        keywords: ["playbook", "scheme", "coverage", "blitz", "audible", "gameplan", "game plan"],
+        reply: "boy i make compression gear and activewear, i don't call plays! go ask your coaches about that 😂"
+      }
+    ],
+    intents: {
+      greeting: [
+        "hey bro! i got the new activewear fits fresh off the sewing table!",
+        "jay b!! tell me how the new crown'd wristbands felt during practice today!"
+      ],
+      crownd: [
+        "crown'd sports activewear is about to take over boulder — from making your headbands back at grace king vs lakeview to this, we really doing it!",
+        "ya'll tripping! that's not designer at all! wait till u see the women's seamless set i just finished drafting",
+        "ever since my ex tried to steal my early sketches i keep every pattern locked down tight. me, u, and shaun gonna take crown'd to the top"
+      ],
+      daphne: [
+        "hold up — jordan really got daph thee mustang looking at crown'd?! jay b if she wears our set on tour it's over!!",
+        "tell daph i got custom pieces ready whenever she wants them, no hesitation"
+      ],
+      nola: [
+        "man i would trade half my fabric stash for some hot cafe du monde beignets and a real metairie snowball right now 😭",
+        "tell shaun he better bring real seasoning when he flies out from new orleans"
+      ],
+      women: [
+        "boy! i told u about them lil chicks! stay focused on the mission and stop letting everybody distract u and shaun",
+        "i'm protective over u and shaun for a reason — half these girls just chasing clout now that u on tv"
+      ]
+    },
+    general: [
+      "hey bro! i got the new activewear fits ready for u to test before saturday!",
+      "boy! i told u about them lil chicks! stay locked in jay b",
+      "from lakeview and grace king rivalries to building an empire in colorado — proud of u jay"
+    ]
+  },
+
+  daphne: {
+    id: "daphne",
+    name: "Daphne Chriss",
+    handle: "@daphtheemustang",
+    nicknames: ["My QB1", "lil woadie", "Sportscenter"],
+    offLimits: [
+      {
+        keywords: ["playbook", "scheme", "coverage", "blitz", "audible", "gameplan", "game plan"],
+        reply: "baby i run stages, not offensive coordinators 😂 handle your business on the field and let me handle everything after the whistle"
+      }
+    ],
+    intents: {
+      greeting: [
+        "what's good my qb1 👀",
+        "hey sportscenter, u been quiet today — don't be scared and ish"
+      ],
+      flirt: [
+        "i kno dats right... u needa be outside wit me for my show, stop acting shy lil woadie",
+        "i’m no joke boo — dior, fenty, victoria's secret all in my phone, and i'm still texting u. tell me when u ready to be my one and only",
+        "type shyt 💋 when u playing on that big playoff stage i'm pulling up front row"
+      ],
+      business: [
+        "baby, i been about a bag, u kno who i am. jordan told me about your homegirl kiki's crown'd activewear — send me the lookbook, i might wear it for rehearsal",
+        "if we lock in together, every brand from tiffany to louis vuitton gonna be watching both of us"
+      ],
+      game: [
+        "saw u trending on sportscenter again my qb1, keep putting on a show for me",
+        "dont be scared and ish when the lights come on saturday — u built for this"
+      ]
+    },
+    general: [
+      "i kno dats right — text me when u out of the facility my qb1",
+      "u needa be outside wit me for my show lil woadie, stop playing",
+      "baby, i been about a bag, u kno who i am. don't make me wait too long"
+    ]
+  },
+
+  shontay: {
+    id: "shontay",
+    name: "Shontay Dinnary",
+    handle: "@tayday247",
+    nicknames: ["Jay"],
+    offLimits: [
+      {
+        keywords: ["nil", "contract", "agent", "deal", "sponsor", "money"],
+        reply: "Jay, I care about your hamstrings, your GPA, and your head being on straight — leave the NIL contracts to Jordan."
+      }
+    ],
+    intents: {
+      greeting: [
+        "Up and at’em Jay! Hydration and mobility work starts on time today, don't test me.",
+        "What’s going on in that head of yours! You looked tight in warmups yesterday."
+      ],
+      training: [
+        "You remind me so much of my brother back in Alpharetta — all the talent in the world, and twice as stubborn about recovery.",
+        "Deijah was already in here at 6 AM putting work in on that knee. You better match her energy today."
+      ],
+      women: [
+        "I swear you’re gonna give me gray hair acting just like my brother! Half of Boulder is in your mentions and you still got midterms next week.",
+        "Listen to me like your big sister: keep your priorities in order — God, grades, football, and THEN whatever girl is smiling at you."
+      ],
+      game: [
+        "Good tape Saturday, Jay, especially in the fourth quarter when your conditioning showed. Now get in the cold tub.",
+        "Don't get sloppy with your footwork just because the highlight reels look good."
+      ]
+    },
+    general: [
+      "Up and at’em Jay! Don't skip your post-practice stretch.",
+      "I swear you’re gonna give me gray hair acting just like my brother!",
+      "What’s going on in that head of yours! Stay disciplined this week."
+    ]
+  },
+
+  deijah: {
+    id: "deijah",
+    name: "Deijah Honeycutt",
+    handle: "@deij4life",
+    nicknames: ["Slim Shady", "playboy"],
+    offLimits: [
+      {
+        keywords: ["playbook", "scheme", "coverage", "blitz", "audible", "gameplan", "game plan"],
+        reply: "i run the paint, not football playbooks slim shady 😂 go ask your coaches about coverages"
+      }
+    ],
+    intents: {
+      greeting: [
+        "yo, y u hidin playboy",
+        "what's good slim shady, u survived tay's workout today?"
+      ],
+      flirt: [
+        "yo, y u hidin playboy — u throw 50-yard bombs in front of 50,000 people and still scared to take me out for food 😂",
+        "i’m always gonna be me, whenever u stop ducking me slim shady let me know"
+      ],
+      training: [
+        "tay had both of us dying on those conditioning sprints today, i swear she thinks we're olympians",
+        "coming back from this acl tear has me hungrier than ever — me and u both about to run boulder this year"
+      ],
+      game: [
+        "i see u kno ball! watched the whole second half from the sideline, u were surgical",
+        "between hoops, modeling shoots, and watching u carry the offense, i stay booked"
+      ]
+    },
+    general: [
+      "yo, y u hidin playboy 👀",
+      "i’m always gonna be me — keep killing it out there slim shady",
+      "i see u kno ball, just don't forget to pull up to our home opener"
+    ]
+  },
+
+  megan: {
+    id: "megan",
+    name: "Megan Castillo",
+    handle: "@MCastillo_Live",
+    nicknames: ["The Kid from Back Home"],
+    offLimits: [
+      {
+        keywords: ["dating", "girlfriend", "smash", "hookup", "flirt", "crush"],
+        reply: "Haha, I cover touchdowns and locker room storylines, The Kid from Back Home — I’m staying far away from your dating life!"
+      }
+    ],
+    intents: {
+      greeting: [
+        "What’s good, The Kid from Back Home! Just wrapped taping Buff Talk with Megan — your name came up twice.",
+        "Hey! Tell me you’re staying warm out here, I was just missing Uptown New Orleans this morning."
+      ],
+      rumor: [
+        "Strictly off the record — word around the facility is two starters on defense had words after film yesterday, so expect Coach Prime to shake up the energy at practice.",
+        "Keep this between Lakeview folks: I heard an unconfirmed NIL figure floating around boosters that puts you near the top of the Big 12 QB tier if you keep this pace."
+      ],
+      game: [
+        "You did your thing against UNLV, very impressive film. That pocket poise looked just like your senior year at Lakeview.",
+        "If you’re not tuned into what Coach Prime is cooking, then you’re truly missing out — I’m definitely a fan now."
+      ],
+      nola: [
+        "From covering you at Lakeview High to watching you lead Colorado on national TV... Uptown New Orleans is proud of you, The Kid from Back Home.",
+        "Next time I fly back home I’m bringing you real snacks, Boulder doesn't cut it."
+      ]
+    },
+    general: [
+      "If you’re not tuned into what Coach Prime is cooking, then you’re truly missing out — I’m definitely a fan now.",
+      "Keep stacking clean film, The Kid from Back Home. Buff Talk listeners are already putting you in the national conversation.",
+      "Off the record, the media room buzz around you right now is louder than anything I’ve seen since arriving in Boulder."
+    ]
+  }
+};
+
+// Track recently used replies per contact so offline chats never repeat back-to-back
+const _recentOfflineReplies = {};
+
+function pickNonRepeatingLine(contactId, pool) {
+  if (!pool || pool.length === 0) return "";
+  if (!_recentOfflineReplies[contactId]) _recentOfflineReplies[contactId] = [];
+  const recent = _recentOfflineReplies[contactId];
+  const fresh = pool.filter(line => !recent.includes(line));
+  const candidates = fresh.length > 0 ? fresh : pool;
+  const chosen = candidates[Math.floor(Math.random() * candidates.length)];
+  recent.push(chosen);
+  if (recent.length > 4) recent.shift();
+  return chosen;
+}
+
+function detectMessageIntent(text) {
+  const t = (text || "").toLowerCase();
+  if (/\b(yo|hey|sup|wassup|waaaa|what's good|whats good|morning|wyd)\b/.test(t)) return "greeting";
+  if (/\b(crown'd|crownd|activewear|hoodie|merch|fashion|fit|fits|designer)\b/.test(t)) return "crownd";
+  if (/\b(nil|deal|agent|contract|brand|bag|sponsor|endorsement|money|crestline)\b/.test(t)) return "nil";
+  if (/\b(business|venture|tailgate|experience|opportunity|partner|hustla|startup)\b/.test(t)) return "business";
+  if (/\b(nia|newman)\b/.test(t)) return "nia";
+  if (/\b(daphne|daph|mustang)\b/.test(t)) return "daphne";
+  if (/\b(rumor|secret|off the record|whisper|locker room|podcast|buff talk|leak)\b/.test(t)) return "rumor";
+  if (/\b(nola|new orleans|louisiana|lakeview|canal|po'boy|poboy|beignet|second line|2nd line|uptown|metairie)\b/.test(t)) return "nola";
+  if (/\b(class|study|school|exam|midterm|grade|gpa|cs|computer|project|lab)\b/.test(t)) return "school";
+  if (/\b(workout|train|stretch|hamstring|acl|knee|lift|sprint|practice|recovery|tay)\b/.test(t)) return "training";
+  if (/\b(shoe|sneaker|kicks|nike|new balance|saucony|puma|drop)\b/.test(t)) return "sneakers";
+  if (/\b(music|song|kendrick|wayne|juvenile|bounce|tour|show|studio)\b/.test(t)) return "music";
+  if (/\b(game|win|loss|stats|touchdown|td|pass|throw|film|saturday|coach|prime|playoff|unlv)\b/.test(t)) return "game";
+  if (/\b(girl|women|chick|flirt|date|link|pull up|slide|cute|fine|outside|bet)\b/.test(t)) return "flirt";
+  return "general";
+}
+
+const PERSONA_ALIAS_MAP = {
+  "shaun": "shaun",
+  "shaun-gathers": "shaun",
+  "jordan": "jordan",
+  "jordan-ellis": "jordan",
+  "nia": "nia",
+  "nia-clark": "nia",
+  "hannah": "hannah",
+  "hannah-jackson": "hannah",
+  "kiki": "kiki",
+  "kiki-shelton": "kiki",
+  "daphne": "daphne",
+  "daphne-chriss": "daphne",
+  "shontay": "shontay",
+  "shontay-dinnary": "shontay",
+  "tay": "shontay",
+  "deijah": "deijah",
+  "deijah-honeycutt": "deijah",
+  "megan": "megan",
+  "megan-castillo": "megan"
+};
+
+function runLocalPersonaEngine(contactId, userText, appState = state) {
+  const rawKey = (contactId || "").toLowerCase().trim();
+  const key = PERSONA_ALIAS_MAP[rawKey] || rawKey;
+  const profile = RTG_LANE_PROFILES[key];
+  const lower = (userText || "").toLowerCase();
+
+  if (profile) {
+    for (const rule of profile.offLimits) {
+      if (rule.keywords.some(kw => lower.includes(kw))) {
+        return rule.reply;
+      }
     }
 
+    const intent = detectMessageIntent(userText);
+
+    if (intent === "flirt" && !profile.intents.flirt && profile.intents.women) {
+      return pickNonRepeatingLine(key, profile.intents.women);
+    }
+    if (intent === "business" && !profile.intents.business && profile.intents.nil) {
+      return pickNonRepeatingLine(key, profile.intents.nil);
+    }
+
+    if (profile.intents[intent] && profile.intents[intent].length > 0) {
+      return pickNonRepeatingLine(key, profile.intents[intent]);
+    }
+
+    return pickNonRepeatingLine(key, profile.general);
+  }
+
+  const bibleEntry = (typeof RTG_CHARACTER_BIBLE !== "undefined" && RTG_CHARACTER_BIBLE.find(c => c.id === rawKey)) || {};
+  const role = (bibleEntry.roleAndOrigin || "").toLowerCase();
+  const week = appState?.seasonState?.week || "this week";
+
+  if (role.includes("coach") || rawKey.includes("prime") || rawKey.includes("sanders") || rawKey.includes("nolan") || rawKey.includes("marion")) {
+    return pickNonRepeatingLine(rawKey, [
+      `Lock in on ${week}'s film, Jay. Execution in the details separates good QBs from legends.`,
+      `Don't read the press clippings — stay sharp in the film room and lead that huddle.`,
+      `Every rep in practice shows up on Saturday. Keep your eyes right and protect the football.`
+    ]);
+  }
+
+  return pickNonRepeatingLine(rawKey, [
+    `Locked in for ${week}, Jay! Let's keep this momentum rolling.`,
+    `Say less, we got your back out here in Boulder. Let's work.`,
+    `Big week ahead — stay ready, we're right behind you.`
+  ]);
+}
     // =========================================================================
     // 6. INTERACTIVE ACTIONS (SEND MESSAGE, EDIT BIBLE, ADD PERSONA, SIGN NIL)
     // =========================================================================
